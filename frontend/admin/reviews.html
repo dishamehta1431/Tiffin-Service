@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews | TiffinHub Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
+    <link rel="apple-touch-icon" href="../../images/favicon.png">
+</head>
+
+<body class="admin-body">
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="dashboard.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span> <small>ADMIN</small></a>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <a class="nav-link" href="../index.html">
+                View Website <i class="bi bi-box-arrow-up-right"></i>
+            </a>
+            <button class="btn btn-outline-secondary btn-sm" onclick="logoutAdmin()">
+                Logout
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <a href="dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+        <a href="manage-food.html"><i class="bi bi-egg-fried"></i> Manage Food</a>
+        <a href="manage-orders.html"><i class="bi bi-receipt"></i> Orders</a>
+        <a href="customers.html"><i class="bi bi-people"></i> Customers</a>
+        <a href="subscriptions.html"><i class="bi bi-calendar-week"></i> Subscriptions</a>
+        <a href="special-orders.html"><i class="bi bi-stars"></i> Special Requests</a>
+        <a href="revenue.html"><i class="bi bi-graph-up"></i> Revenue</a>
+        <a href="expenses.html"><i class="bi bi-wallet2"></i> Expenses</a>
+        <a href="delivery-areas.html"><i class="bi bi-geo-alt"></i> Delivery Areas</a>
+        <a href="reviews.html"><i class="bi bi-star"></i> Reviews</a>
+        <a href="login.html" onclick="logoutAdmin()"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </aside>
+
+    <main class="admin-content">
+
+        <div class="mb-4">
+            <span class="eyebrow">TIFFINHUB ADMIN</span>
+            <h1>Customer Reviews</h1>
+            <p class="muted">Manage customer feedback and ratings.</p>
+        </div>
+
+        <!-- Summary -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="panel-card">
+                    <p class="muted mb-1">Total Reviews</p>
+                    <h3 id="totalReviews">0</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="panel-card">
+                    <p class="muted mb-1">Approved Reviews</p>
+                    <h3 id="approvedReviews">0</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="panel-card">
+                    <p class="muted mb-1">Average Rating</p>
+                    <h3 id="averageRating">0.0 ⭐</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Filters -->
+        <div class="panel-card mb-4">
+
+            <h4>Review Management</h4>
+
+            <div class="row g-3 mt-1">
+
+                <div class="col-md-6">
+                    <input
+                        type="search"
+                        class="form-control"
+                        id="searchReview"
+                        placeholder="Search customer or food name..."
+                    >
+                </div>
+
+                <div class="col-md-4">
+                    <select class="form-select" id="ratingFilter">
+                        <option value="all">All Ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <select class="form-select" id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="approved">Approved</option>
+                        <option value="hidden">Hidden</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Reviews List -->
+        <div class="panel-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Customer Feedback</h4>
+                <span class="badge text-bg-light" id="reviewCount">0 Reviews</span>
+            </div>
+
+            <div id="reviewList"></div>
+
+            <div id="emptyMessage" class="text-center py-5 d-none">
+                <i class="bi bi-chat-square-text fs-1"></i>
+                <h5 class="mt-3">No Reviews Found</h5>
+                <p class="muted mb-0">Customer reviews will appear here.</p>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+
+<script>
+
+// Admin Authentication
+const token = sessionStorage.getItem("tiffinHubToken");
+
+if (
+    sessionStorage.getItem("tiffinHubAdmin") !== "yes" ||
+    !token
+) {
+    window.location.href = "login.html";
+}
+
+// API URL
+const API_URL = "http://localhost:5000/api/reviews";
+
+// Reviews Array
+let reviews = [];
+
+// Logout
+function logoutAdmin() {
+
+    sessionStorage.removeItem("tiffinHubToken");
+    sessionStorage.removeItem("tiffinHubAdmin");
+    sessionStorage.removeItem("tiffinHubUser");
+
+    window.location.href = "login.html";
+}
+
+// HTML Escape
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+
+    });
+}
+
+// API Request
+async function apiRequest(url, options = {}) {
+
+    const response = await fetch(url, {
+
+        ...options,
+
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+            ...options.headers
+        }
+
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.success === false) {
+        throw new Error(result.message || "Something went wrong!");
+    }
+
+    return result;
+}
+
+// Get Customer Name
+function getCustomerName(review) {
+
+    return (
+        review.customer_name ||
+        review.full_name ||
+        review.customerName ||
+        review.name ||
+        review.user?.full_name ||
+        "Customer"
+    );
+
+}
+
+// Get Food Name
+function getFoodName(review) {
+
+    return (
+        review.food_name ||
+        review.foodName ||
+        review.food?.food_name ||
+        "Food"
+    );
+
+}
+
+// Get Review Message
+function getReviewMessage(review) {
+
+    return (
+        review.review_text ||
+        review.message ||
+        review.review ||
+        review.comment ||
+        "No review message."
+    );
+
+}
+
+// Get Review Status
+function getReviewStatus(review) {
+
+    return String(review.status || "pending").toLowerCase();
+
+}
+
+// Get Review Date
+function getReviewDate(review) {
+
+    const dateValue = review.created_at || review.reviewDate || review.date;
+
+    if (!dateValue) {
+        return "Date not available";
+    }
+
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) {
+        return String(dateValue);
+    }
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+
+}
+
+// Display Stars
+function getStars(rating) {
+
+    const value = Math.max(0, Math.min(5, Number(rating) || 0));
+
+    return "★".repeat(value) + "☆".repeat(5 - value);
+
+}
+
+// Load Reviews
+async function loadReviews() {
+
+    const list = document.getElementById("reviewList");
+
+    list.innerHTML = `
+        <div class="text-center py-4">
+            <div class="spinner-border text-warning"></div>
+            <p class="muted mt-2">Loading reviews...</p>
+        </div>
+    `;
+
+    try {
+
+        const result = await apiRequest(`${API_URL}/all`);
+
+        reviews = Array.isArray(result.data)
+            ? result.data
+            : [];
+
+        displayReviews();
+
+    } catch (error) {
+
+        console.error("Load Reviews Error:", error);
+
+        list.innerHTML = `
+            <div class="alert alert-danger">
+                ${escapeHTML(error.message)}
+                <button class="btn btn-sm btn-outline-danger ms-2"
+                    onclick="loadReviews()">
+                    Retry
+                </button>
+            </div>
+        `;
+
+    }
+
+}
+
+// Update Summary
+function updateSummary() {
+
+    const total = reviews.length;
+
+    const approved = reviews.filter(function(review) {
+        return getReviewStatus(review) === "approved";
+    }).length;
+
+    const ratings = reviews
+        .map(review => Number(review.rating))
+        .filter(rating =>
+            Number.isFinite(rating) &&
+            rating >= 1 &&
+            rating <= 5
+        );
+
+    const average = ratings.length
+        ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length
+        : 0;
+
+    document.getElementById("totalReviews").textContent = total;
+
+    document.getElementById("approvedReviews").textContent = approved;
+
+    document.getElementById("averageRating").textContent =
+        average.toFixed(1) + " ⭐";
+
+}
+
+// Display Reviews
+function displayReviews() {
+
+    const list = document.getElementById("reviewList");
+
+    const search = document
+        .getElementById("searchReview")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const rating = document.getElementById("ratingFilter").value;
+
+    const status = document.getElementById("statusFilter").value;
+
+    const filteredReviews = reviews.filter(function(review) {
+
+        const customer = getCustomerName(review).toLowerCase();
+
+        const food = getFoodName(review).toLowerCase();
+
+        const matchesSearch =
+            customer.includes(search) ||
+            food.includes(search);
+
+        const matchesRating =
+            rating === "all" ||
+            String(review.rating) === rating;
+
+        const matchesStatus =
+            status === "all" ||
+            getReviewStatus(review) === status;
+
+        return matchesSearch && matchesRating && matchesStatus;
+
+    });
+
+    document.getElementById("reviewCount").textContent =
+        filteredReviews.length + " Reviews";
+
+    updateSummary();
+
+    if (filteredReviews.length === 0) {
+
+        list.innerHTML = "";
+
+        document.getElementById("emptyMessage")
+            .classList.remove("d-none");
+
+        return;
+
+    }
+
+    document.getElementById("emptyMessage")
+        .classList.add("d-none");
+
+    list.innerHTML = filteredReviews.map(function(review) {
+
+        const customer = escapeHTML(getCustomerName(review));
+
+        const food = escapeHTML(getFoodName(review));
+
+        const message = escapeHTML(getReviewMessage(review));
+
+        const date = escapeHTML(getReviewDate(review));
+
+        const reviewStatus = getReviewStatus(review);
+
+        const rating = Math.max(
+            0,
+            Math.min(5, Number(review.rating) || 0)
+        );
+
+        const badgeClass = reviewStatus === "approved"
+            ? "bg-success"
+            : reviewStatus === "pending"
+                ? "bg-warning text-dark"
+                : "bg-secondary";
+
+        const statusLabel =
+            reviewStatus.charAt(0).toUpperCase() +
+            reviewStatus.slice(1);
+
+        return `
+            <div class="border rounded-3 p-3 mb-3">
+
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+
+                    <div>
+
+                        <h5 class="mb-1">${customer}</h5>
+
+                        <p class="muted mb-1">
+                            <i class="bi bi-egg-fried"></i> ${food}
+                        </p>
+
+                        <div class="text-warning">
+                            ${getStars(rating)}
+                            <span class="text-dark ms-1">${rating}/5</span>
+                        </div>
+
+                    </div>
+
+                    <div class="text-md-end">
+
+                        <span class="badge ${badgeClass}">
+                            ${escapeHTML(statusLabel)}
+                        </span>
+
+                        <p class="small muted mt-2 mb-0">${date}</p>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <p class="mb-3">${message}</p>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button
+                        class="btn btn-sm btn-outline-success"
+                        onclick="changeReviewStatus(${Number(review.id)}, 'approved')"
+                        ${reviewStatus === "approved" ? "disabled" : ""}
+                    >
+                        <i class="bi bi-check-circle"></i> Approve
+                    </button>
+
+                    <button
+                        class="btn btn-sm btn-outline-secondary"
+                        onclick="changeReviewStatus(${Number(review.id)}, 'hidden')"
+                        ${reviewStatus === "hidden" ? "disabled" : ""}
+                    >
+                        <i class="bi bi-eye-slash"></i> Hide
+                    </button>
+
+                    <button
+                        class="btn btn-sm btn-outline-danger"
+                        onclick="deleteReview(${Number(review.id)})"
+                    >
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+// Change Review Status
+async function changeReviewStatus(id, status) {
+
+    try {
+
+        const result = await apiRequest(`${API_URL}/${id}/status`, {
+
+            method: "PUT",
+
+            body: JSON.stringify({
+                status: status
+            })
+
+        });
+
+        alert(result.message || "Review status updated successfully!");
+
+        await loadReviews();
+
+    } catch (error) {
+
+        console.error("Update Review Error:", error);
+
+        alert(error.message);
+
+    }
+
+}
+
+// Delete Review
+async function deleteReview(id) {
+
+    if (!confirm("Are you sure you want to delete this review?")) {
+        return;
+    }
+
+    try {
+
+        const result = await apiRequest(`${API_URL}/${id}`, {
+
+            method: "DELETE"
+
+        });
+
+        alert(result.message || "Review deleted successfully!");
+
+        await loadReviews();
+
+    } catch (error) {
+
+        console.error("Delete Review Error:", error);
+
+        alert(error.message);
+
+    }
+
+}
+
+// Search and Filters
+document.getElementById("searchReview")
+    .addEventListener("input", displayReviews);
+
+document.getElementById("ratingFilter")
+    .addEventListener("change", displayReviews);
+
+document.getElementById("statusFilter")
+    .addEventListener("change", displayReviews);
+
+// Initial Load
+loadReviews();
+
+</script>
+
+</body>
+</html>

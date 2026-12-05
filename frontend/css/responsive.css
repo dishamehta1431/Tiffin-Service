@@ -1,0 +1,866 @@
+
+/* =========================================
+   TIFFINHUB - CREATIVE RESPONSIVE DESIGN
+   Mobile | Tablet | Laptop | Desktop
+========================================= */
+
+/* 1. GLOBAL RESPONSIVE FOUNDATION */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+.container,
+.container-fluid {
+    width: 100%;
+}
+
+button,
+.btn {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    transition: all 0.25s ease;
+}
+
+.row > * {
+    min-width: 0;
+}
+
+/* 2. TABLET LANDSCAPE / SMALL DESKTOP */
+
+@media (max-width: 1199.98px) {
+
+    .hero-section {
+        padding: 70px 0;
+    }
+
+    .hero-photo {
+        height: 390px;
+    }
+
+    .section-space {
+        padding: 70px 0;
+    }
+
+    .admin-content {
+        padding: 26px;
+    }
+
+    .food-content {
+        padding: 18px;
+    }
+
+    .plan-card {
+        padding: 26px;
+    }
+
+    .profile-wrapper {
+        max-width: 900px;
+    }
+}
+
+/* 3. TABLET VIEW */
+
+@media (max-width: 991.98px) {
+
+    /* NAVBAR */
+
+    .navbar {
+        padding: 12px 0;
+    }
+
+    .navbar-collapse {
+        padding: 18px 0 10px;
+        text-align: center;
+    }
+
+    .navbar-nav {
+        width: 100%;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .navbar-nav .nav-item {
+        text-align: center;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 10px 14px !important;
+    }
+
+    .navbar-nav .btn {
+        margin: 8px auto;
+    }
+
+    /* HERO */
+
+    .hero-section {
+        text-align: center;
+        padding: 60px 0;
+    }
+
+    .hero-section h1 {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-copy {
+        margin: 20px auto 25px;
+    }
+
+    .hero-section .d-flex {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-photo-wrap {
+        max-width: 650px;
+        margin: 30px auto 0;
+    }
+
+    .hero-photo {
+        height: 350px;
+    }
+
+    /* SECTION HEADINGS */
+
+    .section-heading {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .section-heading > div {
+        width: 100%;
+    }
+
+    /* ABOUT */
+
+    .about-panel {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px;
+    }
+
+    .about-panel > div:first-child {
+        max-width: 100%;
+    }
+
+    .about-icon {
+        font-size: 5rem;
+    }
+
+    /* CARDS */
+
+    .food-card,
+    .step-card,
+    .plan-card {
+        text-align: center;
+    }
+
+    .food-bottom {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* CART */
+
+    .summary-card {
+        position: static;
+        margin-top: 22px;
+    }
+
+    /* PROFILE */
+
+    .profile-wrapper {
+        max-width: 750px;
+    }
+
+    /* ADMIN LAYOUT */
+
+    .admin-layout {
+        grid-template-columns: 185px minmax(0, 1fr);
+    }
+
+    .admin-sidebar {
+        padding: 14px 9px;
+    }
+
+    .admin-sidebar a {
+        font-size: .87rem;
+        padding: 10px;
+    }
+
+    .admin-content {
+        padding: 22px 16px;
+    }
+
+    .stat-card {
+        text-align: center;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+        text-align: center;
+    }
+
+    .footer-brand {
+        justify-content: center;
+    }
+
+    .site-footer h6,
+    .site-footer p,
+    .footer-bottom {
+        text-align: center;
+    }
+}
+
+/* 4. MOBILE VIEW */
+
+@media (max-width: 767.98px) {
+
+    /* GENERAL TEXT */
+
+    body {
+        text-align: center;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    .eyebrow,
+    .muted {
+        text-align: center;
+    }
+
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    /* NAVBAR */
+
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+
+    .navbar-collapse {
+        text-align: center;
+    }
+
+    .navbar-nav {
+        width: 100%;
+        align-items: center;
+    }
+
+    .navbar-nav .nav-item {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar-nav .nav-link {
+        display: inline-block;
+    }
+
+    /* BUTTON SYSTEM */
+
+    .btn {
+        min-height: 45px;
+        padding: 11px 18px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 7px;
+        border-radius: 9px;
+    }
+
+    .btn i {
+        flex-shrink: 0;
+    }
+
+    .hero-section .btn,
+    .about-panel .btn {
+        margin: 5px;
+    }
+
+    /* HERO SECTION */
+
+    .hero-section {
+        padding: 48px 0;
+        text-align: center;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(2rem, 7vw, 2.8rem);
+        line-height: 1.2;
+        letter-spacing: -.8px;
+    }
+
+    .hero-copy {
+        max-width: 100%;
+        font-size: 1rem;
+        margin: 18px auto 24px;
+    }
+
+    .hero-note {
+        text-align: center;
+    }
+
+    .hero-section .d-flex {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-photo-wrap {
+        padding: 8px;
+        margin-top: 25px;
+    }
+
+    .hero-photo {
+        height: 290px;
+        border-radius: 20px;
+    }
+
+    .floating-note {
+        max-width: 90%;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        padding: 10px 14px;
+        gap: 9px;
+    }
+
+    /* PAGE BANNER */
+
+    .page-banner {
+        padding: 40px 0;
+        text-align: center;
+    }
+
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+
+    /* SECTIONS */
+
+    .section-space {
+        padding: 48px 0;
+    }
+
+    .section-heading {
+        align-items: center;
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .section-heading > div {
+        width: 100%;
+    }
+
+    .section-heading h2 {
+        font-size: 1.8rem;
+    }
+
+    /* FOOD CARDS */
+
+    .food-card {
+        text-align: center;
+    }
+
+    .food-image {
+        height: 200px;
+    }
+
+    .food-content {
+        padding: 18px;
+        text-align: center;
+    }
+
+    .food-content p {
+        min-height: auto;
+    }
+
+    .food-bottom {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* STEP CARDS */
+
+    .step-card {
+        padding: 25px 18px;
+        text-align: center;
+    }
+
+    /* ABOUT */
+
+    .about-panel {
+        padding: 28px 20px;
+        text-align: center;
+    }
+
+    .about-panel p {
+        text-align: center;
+    }
+
+    .about-icon {
+        display: none;
+    }
+
+    /* FORMS */
+
+    .panel-card,
+    .login-card {
+        padding: 22px 17px;
+        text-align: center;
+    }
+
+    .form-label {
+        display: block;
+        text-align: left;
+    }
+
+    .form-control,
+    .form-select {
+        width: 100%;
+        min-height: 45px;
+        text-align: left;
+    }
+
+    textarea.form-control {
+        text-align: left;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        cursor: pointer;
+    }
+
+    form .btn,
+    .panel-card > .btn {
+        width: 100%;
+    }
+
+    /* PROFILE PAGE */
+
+    .profile-wrapper {
+        width: 100%;
+    }
+
+    .profile-card {
+        border-radius: 17px;
+    }
+
+    .profile-cover {
+        text-align: center;
+        padding: 27px 18px;
+    }
+
+    .profile-avatar {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .profile-form-area {
+        padding: 23px 18px;
+    }
+
+    .profile-section-title,
+    .profile-section-subtitle {
+        text-align: center;
+    }
+
+    .profile-save-btn {
+        width: 100%;
+    }
+
+    .profile-note {
+        text-align: left;
+    }
+
+    /* PAYMENT */
+
+    .payment-option {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        flex-wrap: wrap;
+    }
+
+    /* SUBSCRIPTION */
+
+    .plan-card {
+        padding: 25px 18px;
+        text-align: center;
+    }
+
+    .plan-card ul {
+        display: inline-block;
+        text-align: left;
+    }
+
+    /* CART */
+
+    .cart-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .cart-item > img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .cart-item-info {
+        width: 100%;
+        text-align: center;
+    }
+
+    .cart-item-info h6,
+    .cart-item-info p {
+        text-align: center;
+    }
+
+    .quantity-control {
+        justify-content: center;
+    }
+
+    .cart-item-end {
+        width: 100%;
+        align-items: center;
+    }
+
+    .summary-line {
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    /* EMPTY STATE */
+
+    .empty-state {
+        text-align: center;
+    }
+
+    /* ORDERS */
+
+    .order-card {
+        text-align: center;
+    }
+
+    .admin-list-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* LOGIN */
+
+    .login-page {
+        padding: 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    /* ADMIN PANEL */
+
+    .admin-layout {
+        display: block;
+    }
+
+    .admin-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .admin-sidebar a {
+        text-align: center;
+        font-size: .82rem;
+        padding: 10px 5px;
+    }
+
+    .admin-content {
+        padding: 22px 14px;
+        text-align: center;
+    }
+
+    .admin-content h1 {
+        font-size: 1.7rem;
+        text-align: center;
+    }
+
+    .stat-card {
+        text-align: center;
+    }
+
+    /* TABLES */
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table {
+        min-width: 600px;
+        font-size: .85rem;
+    }
+
+    /* MODALS */
+
+    .modal-dialog {
+        width: auto;
+        max-width: none;
+        margin: 12px;
+    }
+
+    .modal-content {
+        text-align: center;
+    }
+
+    .modal-header,
+    .modal-footer {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+        text-align: center;
+        padding: 42px 0 18px;
+    }
+
+    .site-footer h6,
+    .site-footer p,
+    .footer-bottom {
+        text-align: center;
+    }
+
+    .site-footer .footer-brand {
+        justify-content: center;
+    }
+
+    .site-footer .footer-link {
+        display: inline-block;
+    }
+
+    .site-footer .footer-bottom {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
+/* 5. SMALL MOBILE */
+
+@media (max-width: 575.98px) {
+
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .hero-section {
+        padding: 38px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2.1rem;
+        letter-spacing: -.8px;
+    }
+
+    .hero-photo {
+        height: 235px;
+    }
+
+    .floating-note {
+        font-size: .8rem;
+    }
+
+    .section-space {
+        padding: 40px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 1.55rem;
+    }
+
+    .page-banner h1 {
+        font-size: 1.8rem;
+    }
+
+    .food-image {
+        height: 190px;
+    }
+
+    .food-content {
+        padding: 15px;
+    }
+
+    .btn {
+        font-size: .9rem;
+    }
+
+    .plan-price {
+        font-size: 2rem;
+    }
+
+    .panel-card,
+    .login-card {
+        padding: 19px 14px;
+    }
+
+    .profile-form-area {
+        padding: 19px 14px;
+    }
+
+    .admin-sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-sidebar a {
+        font-size: .76rem;
+    }
+
+    .admin-content {
+        padding: 18px 10px;
+    }
+
+    .stat-card {
+        padding: 18px 12px;
+    }
+
+    .stat-card strong {
+        font-size: 1.55rem;
+    }
+
+    .review-placeholder {
+        padding: 25px 15px;
+    }
+}
+
+/* 6. EXTRA SMALL MOBILE */
+
+@media (max-width: 399.98px) {
+
+    .hero-section h1 {
+        font-size: 1.85rem;
+    }
+
+    .hero-photo {
+        height: 210px;
+    }
+
+    .hero-section .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .food-bottom {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .food-bottom .btn {
+        width: 100%;
+    }
+
+    .cart-item > img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .admin-sidebar a {
+        font-size: .7rem;
+        padding: 9px 3px;
+    }
+
+    .summary-line {
+        font-size: .9rem;
+    }
+
+    .profile-cover h3 {
+        font-size: 21px;
+    }
+}
+
+/* 7. LANDSCAPE MOBILE */
+
+@media (max-width: 767.98px) and (orientation: landscape) {
+
+    .hero-section {
+        padding: 35px 0;
+    }
+
+    .hero-photo {
+        height: 240px;
+    }
+
+    .login-page {
+        min-height: auto;
+    }
+}
+
+/* 8. LARGE TOUCH DEVICES */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .btn,
+    .nav-link,
+    .admin-sidebar a,
+    .quantity-control button {
+        min-height: 44px;
+    }
+
+    .food-card:hover,
+    .step-card:hover,
+    .plan-card:hover {
+        transform: none;
+    }
+}
+
+/* 9. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

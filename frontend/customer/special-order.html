@@ -1,0 +1,937 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Special Orders | TiffinHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        :root {
+            --cream: #fff7e8;
+            --orange: #f28c28;
+            --brown: #4a2818;
+            --light-brown: #87644f;
+            --border: #eee2d3;
+        }
+
+        body {
+            background: #fffaf3;
+            font-family: "Inter", sans-serif;
+            color: var(--brown);
+        }
+
+        .navbar {
+            background: #fff !important;
+            box-shadow: 0 3px 18px rgba(74,40,24,.06);
+        }
+
+        /* HERO */
+
+        .special-hero {
+            padding: 65px 0 75px;
+            background: linear-gradient(135deg,#fff1dc,#fffaf3 65%,#ffead0);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .special-hero::before {
+            content: "";
+            width: 300px;
+            height: 300px;
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(242,140,40,.09);
+            top: -150px;
+            right: -60px;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: #d87518;
+            border: 1px solid #f6dfc3;
+            border-radius: 50px;
+            padding: 9px 16px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .special-hero h1 {
+            font-family: "Poppins",sans-serif;
+            font-size: clamp(34px,5vw,53px);
+            line-height: 1.2;
+            font-weight: 800;
+            margin: 22px 0 17px;
+            color: var(--brown);
+        }
+
+        .special-hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero-description {
+            max-width: 520px;
+            color: #78675b;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* FOOD VISUAL */
+
+        .hero-visual {
+            min-height: 290px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .food-circle {
+            width: 235px;
+            height: 235px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: linear-gradient(145deg,#ffc77e,#f28c28);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 50px rgba(196,106,25,.2);
+            transform: rotate(-7deg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .food-circle i {
+            font-size: 112px;
+            color: white;
+        }
+
+        /* TEXT ONLY - NO BOX, NO BACKGROUND */
+
+        .floating-note {
+            position: absolute;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            color: var(--brown);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+
+        .floating-note i {
+            color: var(--orange);
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .floating-note.one {
+            top: 30px;
+            right: 0;
+        }
+
+        .floating-note.two {
+            bottom: 30px;
+            left: 0;
+        }
+
+        /* MAIN SECTION */
+
+        .special-main {
+            padding: 65px 0 80px;
+        }
+
+        .request-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: 0 15px 45px rgba(74,40,24,.07);
+        }
+
+        .section-kicker {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .form-heading {
+            font-family: "Poppins",sans-serif;
+            font-weight: 700;
+            font-size: 27px;
+            margin: 8px 0;
+        }
+
+        .form-subtitle {
+            color: #8b7b70;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        /* FORM */
+
+        .request-card .form-label {
+            color: var(--brown);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .request-card .form-label i {
+            color: var(--orange);
+            margin-right: 5px;
+        }
+
+        .request-card .form-control {
+            min-height: 49px;
+            border: 1px solid #e9dfd4;
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: var(--brown);
+            background: #fffdf9;
+            font-size: 14px;
+        }
+
+        .request-card textarea.form-control {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .request-card .form-control:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(242,140,40,.12);
+            background: white;
+        }
+
+        .request-card .form-control::placeholder {
+            color: #b1a49a;
+        }
+
+        /* BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 11px;
+            background: var(--orange);
+            color: white;
+            font-weight: 800;
+            font-size: 14px;
+            transition: .25s ease;
+        }
+
+        .submit-btn:hover {
+            background: #db7418;
+            transform: translateY(-2px);
+            box-shadow: 0 9px 20px rgba(242,140,40,.2);
+        }
+
+        .submit-btn:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* INFO PANEL */
+
+        .info-panel {
+            background: var(--brown);
+            color: white;
+            padding: 32px;
+            border-radius: 22px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-panel::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.05);
+            right: -70px;
+            bottom: -70px;
+        }
+
+        .info-panel h3 {
+            font-family: "Poppins",sans-serif;
+            font-weight: 700;
+            font-size: 23px;
+            line-height: 1.4;
+        }
+
+        .info-panel > p {
+            color: #e7d5c8;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 14px 0 28px;
+        }
+
+        .info-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .info-feature .feature-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            background: rgba(242,140,40,.17);
+            color: #ffb75e;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .info-feature h6 {
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 2px 0 5px;
+        }
+
+        .info-feature p {
+            color: #d5c2b5;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .info-bottom {
+            border-top: 1px solid rgba(255,255,255,.15);
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #f4d8c5;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .info-bottom i {
+            color: #ffb75e;
+            margin-right: 6px;
+        }
+
+        /* SECURITY */
+
+        .form-security {
+            text-align: center;
+            color: #928176;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        .form-security i {
+            color: #e58a2d;
+            margin-right: 5px;
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            text-align: center;
+        }
+
+        .site-footer .footer-brand {
+            justify-content: center;
+        }
+
+        .site-footer .footer-bottom {
+            text-align: center;
+        }
+
+        /* TABLET */
+
+        @media(max-width:991px) {
+            .special-hero {
+                padding: 55px 0;
+            }
+
+            .hero-visual {
+                min-height: 260px;
+            }
+
+            .food-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .food-circle i {
+                font-size: 90px;
+            }
+
+            .info-panel {
+                padding: 25px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width:767px) {
+            .special-hero {
+                text-align: center;
+                padding: 48px 15px;
+            }
+
+            .hero-description {
+                margin: auto;
+            }
+
+            .hero-visual {
+                min-height: 240px;
+                margin-top: 20px;
+                max-width: 340px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .floating-note.one {
+                top: 5px;
+                right: 0;
+            }
+
+            .floating-note.two {
+                bottom: 5px;
+                left: 0;
+            }
+
+            .special-main {
+                padding: 40px 0 55px;
+            }
+
+            .request-card {
+                padding: 24px 18px;
+            }
+
+            .form-heading {
+                font-size: 23px;
+            }
+
+            .info-panel {
+                margin-top: 22px;
+            }
+
+            .site-footer {
+                text-align: center;
+            }
+
+            .site-footer .footer-brand {
+                justify-content: center;
+            }
+
+            .site-footer .footer-bottom {
+                text-align: center;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media(max-width:420px) {
+            .special-hero h1 {
+                font-size: 33px;
+            }
+
+            .food-circle {
+                width: 175px;
+                height: 175px;
+            }
+
+            .food-circle i {
+                font-size: 78px;
+            }
+
+            .floating-note {
+                font-size: 11px;
+                gap: 5px;
+            }
+
+            .floating-note i {
+                font-size: 15px;
+            }
+        }
+    </style>
+    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
+    <link rel="apple-touch-icon" href="../../images/favicon.png">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#siteNav"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="siteNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menu</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="subscription.html">Subscriptions</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-orders.html">My Orders</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            Cart <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <header class="special-hero">
+        <div class="container">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-7">
+
+                    <span class="hero-label">
+                        <i class="bi bi-stars"></i>
+                        YOUR MEAL, YOUR WAY
+                    </span>
+
+                    <h1>
+                        Something special<br>
+                        <span>just for you.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Have a special meal in mind? Tell us what you love.
+                        From homemade favourites to personal food preferences,
+                        we are here to make your meal special.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <div class="hero-visual">
+
+                        <div class="food-circle">
+                            <i class="bi bi-egg-fried"></i>
+                        </div>
+
+                        <div class="floating-note one">
+                            <i class="bi bi-heart-fill"></i>
+                            <span>Made with care</span>
+                        </div>
+
+                        <div class="floating-note two">
+                            <i class="bi bi-house-heart-fill"></i>
+                            <span>Homemade goodness</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+
+    <main class="special-main">
+        <div class="container">
+
+            <div class="row g-4 align-items-stretch">
+
+                <div class="col-lg-7">
+
+                    <div class="request-card">
+
+                        <span class="section-kicker">CUSTOM FOOD REQUEST</span>
+
+                        <h2 class="form-heading">Create Your Special Order</h2>
+
+                        <p class="form-subtitle">
+                            Fill in the details below to share your request with us.
+                        </p>
+
+                        <div id="specialMessage" class="alert d-none" role="alert"></div>
+
+                        <form id="specialOrderForm">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="specialName">
+                                        <i class="bi bi-person"></i> Your Name
+                                    </label>
+
+                                    <input
+                                        id="specialName"
+                                        class="form-control"
+                                        placeholder="Enter your name"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="specialPhone">
+                                        <i class="bi bi-telephone"></i> Mobile Number
+                                    </label>
+
+                                    <input
+                                        id="specialPhone"
+                                        type="tel"
+                                        class="form-control"
+                                        placeholder="10-digit mobile number"
+                                        pattern="[0-9]{10}"
+                                        maxlength="10"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="specialMeal">
+                                        <i class="bi bi-egg-fried"></i> Meal Name
+                                    </label>
+
+                                    <input
+                                        id="specialMeal"
+                                        class="form-control"
+                                        placeholder="e.g. Special Gujarati Thali"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="specialDate">
+                                        <i class="bi bi-calendar-event"></i> Preferred Date
+                                    </label>
+
+                                    <input
+                                        id="specialDate"
+                                        type="date"
+                                        class="form-control"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label" for="specialNotes">
+                                        <i class="bi bi-chat-left-text"></i> Special Requirements
+                                    </label>
+
+                                    <textarea
+                                        id="specialNotes"
+                                        class="form-control"
+                                        rows="4"
+                                        placeholder="Tell us about quantity, Jain food, spice level or any other requirements..."
+                                    ></textarea>
+                                </div>
+
+                                <div class="col-12 mt-4">
+                                    <button
+                                        type="submit"
+                                        class="submit-btn"
+                                        id="submitSpecialBtn"
+                                    >
+                                        <i class="bi bi-send-fill me-2"></i>
+                                        Submit Special Request
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <p class="form-security mb-0">
+                            <i class="bi bi-shield-lock-fill"></i>
+                            Your information is securely submitted with your request.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- INFORMATION PANEL -->
+
+                <div class="col-lg-5">
+
+                    <aside class="info-panel">
+
+                        <h3>Let's make your food experience special!</h3>
+
+                        <p>
+                            Every meal is prepared with care. Share your preferences
+                            so we can understand exactly what you need.
+                        </p>
+
+                        <div class="info-feature">
+                            <div class="feature-icon">
+                                <i class="bi bi-pencil-square"></i>
+                            </div>
+
+                            <div>
+                                <h6>Share Your Preferences</h6>
+                                <p>Tell us your favourite meal and food requirements.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-feature">
+                            <div class="feature-icon">
+                                <i class="bi bi-calendar-check"></i>
+                            </div>
+
+                            <div>
+                                <h6>Choose Your Date</h6>
+                                <p>Select the date when you would like your meal.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-feature">
+                            <div class="feature-icon">
+                                <i class="bi bi-heart"></i>
+                            </div>
+
+                            <div>
+                                <h6>Made with Care</h6>
+                                <p>We will review your request and update its status.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-bottom">
+                            <i class="bi bi-info-circle-fill"></i>
+                            Please provide accurate details so we can process your request.
+                        </div>
+
+                    </aside>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <a class="navbar-brand footer-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+                    <p class="mt-2">Homemade Happiness, Delivered.</p>
+                </div>
+
+                <div class="col-md-6">
+                    <p>
+                        <i class="bi bi-telephone"></i>
+                        +91 63524 88629
+                    </p>
+
+                    <p>
+                        <i class="bi bi-envelope"></i>
+                        khushi.bhargav1216@gmail.com
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 TiffinHub. All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+
+    <script>
+        const API_URL = "http://localhost:5000/api";
+
+        const specialOrderForm = document.getElementById("specialOrderForm");
+        const specialName = document.getElementById("specialName");
+        const specialPhone = document.getElementById("specialPhone");
+        const specialMeal = document.getElementById("specialMeal");
+        const specialDate = document.getElementById("specialDate");
+        const specialNotes = document.getElementById("specialNotes");
+        const specialMessage = document.getElementById("specialMessage");
+        const submitSpecialBtn = document.getElementById("submitSpecialBtn");
+
+        const token = sessionStorage.getItem("tiffinHubToken");
+
+        const savedUser = JSON.parse(
+            sessionStorage.getItem("tiffinHubUser") || "{}"
+        );
+
+        function showMessage(message, type) {
+            specialMessage.textContent = message;
+            specialMessage.className = "alert alert-" + type;
+        }
+
+        // Set minimum date as today
+
+        const today = new Date();
+
+        const localToday = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        )
+            .toISOString()
+            .split("T")[0];
+
+        specialDate.min = localToday;
+
+        // Load customer information
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            if (savedUser.id) {
+                specialName.value = savedUser.full_name || savedUser.name || "";
+                specialPhone.value = savedUser.phone || "";
+            }
+
+        });
+
+        // Submit Special Order
+
+        specialOrderForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            if (!token || !savedUser.id) {
+                showMessage(
+                    "Please login before submitting a special request.",
+                    "warning"
+                );
+                return;
+            }
+
+            const specialData = {
+                meal_name: specialMeal.value.trim(),
+                request_date: specialDate.value,
+                phone: specialPhone.value.trim(),
+                notes: specialNotes.value.trim()
+            };
+
+            if (
+                !specialData.meal_name ||
+                !specialData.phone ||
+                !specialData.request_date
+            ) {
+                showMessage(
+                    "Please fill all required fields.",
+                    "warning"
+                );
+                return;
+            }
+
+            try {
+
+                submitSpecialBtn.disabled = true;
+
+                submitSpecialBtn.innerHTML =
+                    '<span class="spinner-border spinner-border-sm me-2"></span>Submitting...';
+
+                const response = await fetch(`${API_URL}/special-orders`, {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: "Bearer " + token
+                    },
+
+                    body: JSON.stringify(specialData)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.message || "Unable to submit special request."
+                    );
+                }
+
+                showMessage(
+                    result.message || "Your special request submitted successfully!",
+                    "success"
+                );
+
+                specialOrderForm.reset();
+
+                // Keep customer details filled
+
+                specialName.value = savedUser.full_name || savedUser.name || "";
+                specialPhone.value = savedUser.phone || "";
+
+                specialDate.min = localToday;
+
+            } catch (error) {
+
+                showMessage(error.message, "danger");
+
+            } finally {
+
+                submitSpecialBtn.disabled = false;
+
+                submitSpecialBtn.innerHTML =
+                    '<i class="bi bi-send-fill me-2"></i>Submit Special Request';
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

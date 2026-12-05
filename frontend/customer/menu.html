@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Our Menu | TiffinHub</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+
+    <style>
+      /* MENU PAGE DESIGN */
+
+      .menu-banner {
+        background:
+          radial-gradient(
+            circle at 85% 20%,
+            rgba(242, 140, 40, 0.22),
+            transparent 30%
+          ),
+          linear-gradient(135deg, #3e2418, #4a2818);
+        color: white;
+        padding: 75px 20px;
+        text-align: center;
+      }
+
+      .menu-banner .eyebrow {
+        color: #ffb45f;
+      }
+
+      .menu-banner h1 {
+        color: white;
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+
+      .menu-banner p {
+        color: #f8e9d7;
+        font-size: 1.05rem;
+      }
+
+      .menu-banner-icon {
+        color: #ffb45f;
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+      }
+
+      .menu-section {
+        background: #fffbf4;
+      }
+
+      .menu-filter {
+        background: white;
+        padding: 27px;
+        border-radius: 18px;
+        border: 1px solid #f0e3d1;
+        box-shadow: 0 8px 25px rgba(74, 40, 24, 0.06);
+        margin-bottom: 35px;
+      }
+
+      .menu-filter-title {
+        color: #4a2818;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .menu-search-wrap {
+        position: relative;
+      }
+
+      .menu-search-wrap i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #f28c28;
+        font-size: 1.1rem;
+      }
+
+      .menu-search-wrap input {
+        padding-left: 43px;
+      }
+
+      .menu-filter .form-control,
+      .menu-filter .form-select {
+        min-height: 46px;
+      }
+
+      .menu-results {
+        color: #8a7b70;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .menu-results span {
+        color: #f28c28;
+      }
+
+      .menu-food-column {
+        margin-bottom: 24px;
+      }
+
+      .menu-food-card {
+        height: 100%;
+        border: 1px solid #f0e3d1;
+        border-radius: 17px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 5px 20px rgba(74, 40, 24, 0.06);
+        transition: all 0.3s ease;
+      }
+
+      .menu-food-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 15px 35px rgba(74, 40, 24, 0.12);
+        border-color: #f28c28;
+      }
+
+      .menu-food-image {
+        height: 225px;
+        overflow: hidden;
+        position: relative;
+        background: #fff7e8;
+      }
+
+      .menu-food-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .menu-food-card:hover .menu-food-image img {
+        transform: scale(1.07);
+      }
+
+      .menu-food-content {
+        padding: 21px;
+      }
+
+      .menu-category-badge {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 30px;
+        background: #fff7e8;
+        color: #dd7414;
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+
+      .menu-food-title {
+        color: #4a2818;
+        font-size: 1.08rem;
+        font-weight: 700;
+        margin: 13px 0 8px;
+      }
+
+      .menu-food-description {
+        color: #76665b;
+        font-size: 0.88rem;
+        line-height: 1.7;
+        min-height: 48px;
+        margin-bottom: 17px;
+      }
+
+      .menu-food-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid #f0e3d1;
+      }
+
+      .menu-food-price {
+        color: #4a2818;
+        font-size: 1.2rem;
+        font-weight: 800;
+      }
+
+      .menu-food-price small {
+        display: block;
+        color: #9b8d82;
+        font-size: 0.7rem;
+        font-weight: 500;
+      }
+
+      .menu-add-btn {
+        white-space: nowrap;
+        border-radius: 9px;
+        padding: 9px 13px;
+      }
+
+      .menu-type {
+        color: #32945c;
+        font-size: 0.76rem;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+
+      .menu-type.non-veg {
+        color: #c94c4c;
+      }
+
+      .menu-type.jain {
+        color: #8a6a24;
+      }
+
+      .no-food {
+        text-align: center;
+        padding: 55px 20px;
+        background: white;
+        border: 1px dashed #e6d8c8;
+        border-radius: 17px;
+      }
+
+      .no-food i {
+        color: #f28c28;
+        font-size: 3.5rem;
+      }
+
+      .no-food h5 {
+        margin-top: 15px;
+        color: #4a2818;
+      }
+
+      .menu-footer {
+        background: #3e2418;
+        color: white;
+        padding: 35px 15px;
+        text-align: center;
+      }
+
+      .menu-footer h5 {
+        color: white;
+        font-weight: 800;
+      }
+
+      .menu-footer p {
+        color: #e2cdb9;
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 767.98px) {
+        .menu-banner {
+          padding: 48px 15px;
+        }
+
+        .menu-filter {
+          padding: 20px 16px;
+        }
+
+        .menu-filter-title {
+          text-align: center;
+        }
+
+        .menu-results {
+          text-align: center;
+        }
+
+        .menu-food-image {
+          height: 210px;
+        }
+
+        .menu-food-content {
+          padding: 17px;
+        }
+
+        .menu-food-description {
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .menu-food-image {
+          height: 190px;
+        }
+
+        .menu-food-bottom {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .menu-add-btn {
+          width: 100%;
+        }
+      }
+    </style>
+      <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
+    <link rel="apple-touch-icon" href="../../images/favicon.png">
+</head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="menu.html">Menu</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="subscription.html">Subscriptions</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="my-orders.html">My Orders</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="cart.html">
+                <i class="bi bi-bag"></i>
+                Cart (<span id="cartCount">0</span>)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MENU BANNER -->
+
+    <section class="menu-banner">
+      <div class="container">
+        <div class="menu-banner-icon">
+          <i class="bi bi-egg-fried"></i>
+        </div>
+
+        <span class="eyebrow">FRESH • HOMEMADE • DELICIOUS</span>
+
+        <h1>Explore Our Delicious Menu</h1>
+
+        <p class="mb-0">
+          Fresh homemade meals, prepared with love and delivered to you.
+        </p>
+      </div>
+    </section>
+
+    <!-- MENU SECTION -->
+
+    <section class="menu-section py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <span class="eyebrow">OUR FOOD COLLECTION</span>
+
+          <h2 class="fw-bold">Find Your Favourite Meal</h2>
+
+          <p class="mb-0">Choose your favourite homemade food from our menu.</p>
+        </div>
+
+        <!-- FILTERS -->
+
+        <div class="menu-filter">
+          <h5 class="menu-filter-title">
+            <i class="bi bi-sliders me-2" style="color: #f28c28"></i>
+            Find Your Perfect Meal
+          </h5>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="searchFood" class="form-label fw-semibold">
+                Search Food
+              </label>
+
+              <div class="menu-search-wrap">
+                <i class="bi bi-search"></i>
+
+                <input
+                  type="text"
+                  id="searchFood"
+                  class="form-control"
+                  placeholder="Search your favourite food..."
+                />
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <label for="categoryFilter" class="form-label fw-semibold">
+                Category
+              </label>
+
+              <select id="categoryFilter" class="form-select">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+
+            <div class="col-md-3">
+              <label for="foodTypeFilter" class="form-label fw-semibold">
+                Food Type
+              </label>
+
+              <select id="foodTypeFilter" class="form-select">
+                <option value="all">All Food</option>
+                <option value="veg">Vegetarian</option>
+                <option value="non-veg">Non-Vegetarian</option>
+                <option value="jain">Jain</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD COUNT -->
+
+        <div class="menu-results" id="menuResults">
+          Showing <span>0</span> food items
+        </div>
+
+        <!-- FOOD CONTAINER -->
+
+        <div class="row g-4" id="menuFoodContainer">
+          <div class="col-12 text-center">
+            <p>Loading delicious food items...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="menu-footer">
+      <div class="container">
+        <h5>
+          <i class="bi bi-heart-fill me-2" style="color: #f28c28"></i>
+          TiffinHub
+        </h5>
+
+        <p>Homemade Happiness, Delivered.</p>
+
+        <p class="mt-3 small">© 2026 TiffinHub. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+
+    <script>
+      const API_URL = "http://localhost:5000/api";
+
+      let apiFoodItems = [];
+      let apiCategories = [];
+
+      // IMAGE PATH
+
+      function getMenuFoodImage(image) {
+        if (!image) {
+          return "https://placehold.co/400x300?text=TiffinHub";
+        }
+
+        if (/^https?:\/\//i.test(image)) {
+          return image;
+        }
+
+        return "../../images/" + encodeURIComponent(image);
+      }
+
+      // FETCH CATEGORIES
+
+      async function fetchCategories() {
+        try {
+          const response = await fetch(`${API_URL}/categories`);
+
+          const result = await response.json();
+
+          if (result.success) {
+            apiCategories = result.data || [];
+
+            const categoryFilter = document.getElementById("categoryFilter");
+
+            categoryFilter.innerHTML =
+              '<option value="all">All Categories</option>';
+
+            apiCategories.forEach((category) => {
+              categoryFilter.innerHTML += `
+
+                            <option value="${category.id}">
+                                ${category.category_name}
+                            </option>
+
+                        `;
+            });
+          }
+        } catch (error) {
+          console.error("Category Error:", error);
+        }
+      }
+
+      // FETCH FOODS
+
+      async function fetchFoods() {
+        const container = document.getElementById("menuFoodContainer");
+
+        try {
+          const response = await fetch(`${API_URL}/foods`);
+
+          const result = await response.json();
+
+          if (result.success) {
+            apiFoodItems = (result.data || []).filter(
+              (food) => Number(food.is_available) === 1,
+            );
+
+            displayMenuFoods();
+          } else {
+            container.innerHTML = `
+                        <div class="col-12">
+                            <div class="no-food">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <h5>Unable to load food items.</h5>
+                            </div>
+                        </div>
+                    `;
+          }
+        } catch (error) {
+          console.error("Food Error:", error);
+
+          container.innerHTML = `
+                    <div class="col-12">
+                        <div class="no-food">
+                            <i class="bi bi-wifi-off"></i>
+                            <h5>Unable to connect to server.</h5>
+                            <p>Please check your backend server.</p>
+                        </div>
+                    </div>
+                `;
+        }
+      }
+
+      // DISPLAY FOOD
+
+      function displayMenuFoods() {
+        const container = document.getElementById("menuFoodContainer");
+
+        const search = document
+          .getElementById("searchFood")
+          .value.toLowerCase()
+          .trim();
+
+        const category = document.getElementById("categoryFilter").value;
+
+        const foodType = document.getElementById("foodTypeFilter").value;
+
+        const filteredFoods = apiFoodItems.filter((food) => {
+          const name = (food.food_name || "").toLowerCase();
+
+          const description = (food.description || "").toLowerCase();
+
+          const searchMatch =
+            name.includes(search) || description.includes(search);
+
+          const categoryMatch =
+            category === "all" || String(food.category_id) === category;
+
+          const typeMatch = foodType === "all" || food.food_type === foodType;
+
+          return searchMatch && categoryMatch && typeMatch;
+        });
+
+        // UPDATE FOOD COUNT
+
+        document.getElementById("menuResults").innerHTML =
+          `Showing <span>${filteredFoods.length}</span> food items`;
+
+        if (filteredFoods.length === 0) {
+          container.innerHTML = `
+                    <div class="col-12">
+                        <div class="no-food">
+                            <i class="bi bi-emoji-frown"></i>
+                            <h5>No Food Found</h5>
+                            <p>Please try another search or filter.</p>
+                            <button class="btn btn-outline-brand mt-2"
+                                onclick="resetMenuFilters()">
+                                Reset Filters
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+          return;
+        }
+
+        container.innerHTML = filteredFoods
+          .map((food) => {
+            const categoryData = apiCategories.find(
+              (item) => Number(item.id) === Number(food.category_id),
+            );
+
+            const categoryName = categoryData
+              ? categoryData.category_name
+              : "Special";
+
+            const type = (food.food_type || "veg").toLowerCase();
+
+            const typeClass =
+              type === "non-veg" ? "non-veg" : type === "jain" ? "jain" : "";
+
+            const typeLabel =
+              type === "non-veg"
+                ? "Non-Vegetarian"
+                : type === "jain"
+                  ? "Jain Food"
+                  : "Vegetarian";
+
+            return `
+
+                    <div class="col-12 col-sm-6 col-lg-4 menu-food-column">
+
+                        <article class="menu-food-card">
+
+                            <a href="food-details.html?id=${food.id}"
+                                class="menu-food-image d-block">
+
+                                <img
+                                    src="${getMenuFoodImage(food.image)}"
+                                    alt="${food.food_name}"
+                                    loading="lazy"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/400x300?text=TiffinHub'"
+                                >
+
+                            </a>
+
+                            <div class="menu-food-content">
+
+                                <span class="menu-category-badge">
+                                    ${categoryName}
+                                </span>
+
+                                <h5 class="menu-food-title">
+                                    ${food.food_name}
+                                </h5>
+
+                                <p class="menu-food-description">
+                                    ${food.description || "Fresh homemade food, prepared with love."}
+                                </p>
+
+                                <div class="menu-type ${typeClass}">
+                                    <i class="bi bi-circle-fill"></i>
+                                    ${typeLabel}
+                                </div>
+
+                                <div class="menu-food-bottom">
+
+                                    <strong class="menu-food-price">
+                                        ₹${Number(food.price).toFixed(2)}
+                                        <small>Inclusive of food price</small>
+                                    </strong>
+
+                                    <button
+                                        class="btn btn-brand btn-sm menu-add-btn"
+                                        onclick="addToCart(${food.id})"
+                                    >
+
+                                        <i class="bi bi-bag-plus me-1"></i>
+                                        Add to Cart
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                `;
+          })
+          .join("");
+      }
+
+      // RESET FILTERS
+
+      function resetMenuFilters() {
+        document.getElementById("searchFood").value = "";
+
+        document.getElementById("categoryFilter").value = "all";
+
+        document.getElementById("foodTypeFilter").value = "all";
+
+        displayMenuFoods();
+      }
+
+      // FILTER EVENTS
+
+      document
+        .getElementById("searchFood")
+        .addEventListener("input", displayMenuFoods);
+
+      document
+        .getElementById("categoryFilter")
+        .addEventListener("change", displayMenuFoods);
+
+      document
+        .getElementById("foodTypeFilter")
+        .addEventListener("change", displayMenuFoods);
+
+      // PAGE LOAD
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        await fetchCategories();
+
+        await fetchFoods();
+      });
+    </script>
+  </body>
+</html>

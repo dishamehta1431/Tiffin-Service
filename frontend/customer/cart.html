@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart | TiffinHub</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        /* CART PAGE */
+
+        .cart-page {
+            background: #fffaf2;
+        }
+
+        .cart-wrapper {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .cart-panel,
+        .cart-summary {
+            background: #ffffff;
+            border: 1px solid #f1e7d9;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 30px rgba(74, 40, 24, 0.05);
+        }
+
+        .cart-panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .cart-panel-heading h4,
+        .cart-summary h4 {
+            color: #4a2818;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .cart-item-count {
+            background: #fff2df;
+            color: #a65b16;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* CART CONTENT */
+
+        #cartItemsContainer {
+            width: 100%;
+        }
+
+        #cartItemsContainer > * {
+            margin-bottom: 15px;
+        }
+
+        /* EMPTY CART */
+
+        .empty-state {
+            padding: 55px 20px !important;
+            border: 2px dashed #f0dfc9;
+            border-radius: 16px;
+            background: #fffdf9;
+        }
+
+        .empty-state i {
+            color: #f28c28 !important;
+        }
+
+        .empty-state h4 {
+            font-family: 'Poppins', sans-serif;
+            color: #4a2818;
+            font-weight: 700;
+        }
+
+        .empty-state p {
+            color: #777;
+        }
+
+        /* ORDER SUMMARY */
+
+        .cart-summary {
+            position: sticky;
+            top: 105px;
+        }
+
+        .summary-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #4a2818;
+            margin-bottom: 25px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            color: #686868;
+            font-size: 15px;
+        }
+
+        .summary-line strong {
+            color: #4a2818;
+            font-weight: 700;
+        }
+
+        .total-line {
+            margin-top: 20px;
+            margin-bottom: 5px;
+            color: #4a2818;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .total-line strong {
+            color: #e77c17;
+            font-size: 23px;
+        }
+
+        .cart-summary hr {
+            border-color: #eadfd2;
+        }
+
+        .cart-checkout-btn {
+            min-height: 52px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-link {
+            color: #a65b16;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #4a2818;
+        }
+
+        .cart-security {
+            background: #fff8ec;
+            border-radius: 12px;
+            padding: 13px;
+            margin-top: 22px;
+            color: #795b3e;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .cart-security i {
+            color: #e78a27;
+            margin-right: 5px;
+        }
+
+        .cart-benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: #ffffff;
+            border: 1px solid #f1e7d9;
+            border-radius: 14px;
+            height: 100%;
+        }
+
+        .cart-benefit i {
+            color: #ed8b29;
+            font-size: 24px;
+        }
+
+        .cart-benefit strong {
+            display: block;
+            color: #4a2818;
+            font-size: 13px;
+        }
+
+        .cart-benefit small {
+            color: #888;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .cart-summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .cart-panel,
+            .cart-summary {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .cart-panel-heading {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .cart-summary {
+                text-align: center;
+            }
+
+            .summary-line {
+                text-align: left;
+            }
+
+            .cart-benefit {
+                justify-content: center;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .cart-panel,
+            .cart-summary {
+                padding: 16px;
+            }
+
+            .empty-state {
+                padding: 35px 12px !important;
+            }
+
+            .empty-state h4 {
+                font-size: 19px;
+            }
+
+            .total-line strong {
+                font-size: 20px;
+            }
+        }
+    </style>
+
+    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
+    <link rel="apple-touch-icon" href="../../images/favicon.png">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#siteNav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="siteNav">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menu</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="subscription.html">Subscriptions</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-orders.html">My Orders</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cart.html">
+                            <i class="bi bi-bag"></i>
+                            Cart
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE BANNER -->
+
+    <header class="page-banner">
+
+        <div class="container">
+
+            <span class="eyebrow">YOUR SELECTION</span>
+
+            <h1>My Shopping Cart</h1>
+
+            <p>Review your homemade favourites before checkout.</p>
+
+        </div>
+
+    </header>
+
+
+    <!-- CART SECTION -->
+
+    <main class="section-space cart-page">
+
+        <div class="container cart-wrapper">
+
+            <div class="row g-4">
+
+                <!-- CART ITEMS -->
+
+                <div class="col-lg-8">
+
+                    <div class="cart-panel">
+
+                        <div class="cart-panel-heading">
+
+                            <h4>
+                                <i class="bi bi-bag-heart me-2"></i>
+                                Cart Items
+                            </h4>
+
+                            <span id="itemCount" class="cart-item-count">
+                                0 Items
+                            </span>
+
+                        </div>
+
+                        <!-- Cart items generated by main.js -->
+
+                        <div id="cartItemsContainer"></div>
+
+
+                        <!-- EMPTY CART -->
+
+                        <div id="emptyCart" class="empty-state text-center py-5">
+
+                            <i class="bi bi-basket3 display-1"></i>
+
+                            <h4 class="mt-3">Your Cart is Empty!</h4>
+
+                            <p class="mt-2">
+                                Your favourite homemade meals are waiting for you.
+                            </p>
+
+                            <a href="menu.html" class="btn btn-brand mt-2">
+                                <i class="bi bi-arrow-left me-2"></i>
+                                Explore Our Menu
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BENEFITS -->
+
+                    <div class="row g-3 mt-2">
+
+                        <div class="col-sm-6">
+
+                            <div class="cart-benefit">
+
+                                <i class="bi bi-house-heart"></i>
+
+                                <div>
+                                    <strong>Homemade Fresh Food</strong>
+                                    <small>Freshly prepared meals</small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-sm-6">
+
+                            <div class="cart-benefit">
+
+                                <i class="bi bi-truck"></i>
+
+                                <div>
+                                    <strong>Doorstep Delivery</strong>
+                                    <small>Delivered to your address</small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORDER SUMMARY -->
+
+                <div class="col-lg-4">
+
+                    <div class="cart-summary">
+
+                        <h4 class="summary-title">
+                            <i class="bi bi-receipt me-2"></i>
+                            Order Summary
+                        </h4>
+
+
+                        <div class="summary-line">
+
+                            <span>Subtotal</span>
+
+                            <strong id="cartSubtotal">₹0</strong>
+
+                        </div>
+
+
+                        <div class="summary-line">
+
+                            <span>Delivery Fee</span>
+
+                            <strong id="deliveryFee">₹0</strong>
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <div class="summary-line total-line">
+
+                            <span>Total Amount</span>
+
+                            <strong id="cartTotal">₹0</strong>
+
+                        </div>
+
+
+                        <button
+                            class="btn btn-brand w-100 mt-4 cart-checkout-btn"
+                            id="checkoutBtn">
+
+                            Proceed to Checkout
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+
+                        <a href="menu.html" class="back-link d-block text-center mt-3">
+
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Continue Shopping
+
+                        </a>
+
+
+                        <div class="cart-security">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            Your order details are processed securely.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <a class="navbar-brand footer-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+                    <p class="mt-2">
+                        Homemade Happiness, Delivered.
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <p>
+                        <i class="bi bi-telephone"></i>
+                        +91 63524 88629
+                    </p>
+
+                    <p>
+                        <i class="bi bi-envelope"></i>
+                        khushi.bhargav1216@gmail.com
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+                © 2026 TiffinHub. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- PROJECT JAVASCRIPT -->
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Manage Food | TiffinHub Admin</title>
+
+    <script>
+        if (sessionStorage.getItem("tiffinHubAdmin") !== "yes") {
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
+    <link rel="apple-touch-icon" href="../../images/favicon.png">
+</head>
+
+<body class="admin-body">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4">
+
+            <a class="navbar-brand" href="dashboard.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span> <small>ADMIN</small></a>
+
+            <a class="nav-link ms-auto" href="../index.html">
+                View Website <i class="bi bi-box-arrow-up-right"></i>
+            </a>
+
+        </div>
+    </nav>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <a href="dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="manage-food.html"><i class="bi bi-egg-fried"></i> Manage Food</a>
+            <a href="manage-orders.html"><i class="bi bi-receipt"></i> Orders</a>
+            <a href="customers.html"><i class="bi bi-people"></i> Customers</a>
+            <a href="subscriptions.html"><i class="bi bi-calendar-week"></i> Subscriptions</a>
+            <a href="special-orders.html"><i class="bi bi-stars"></i> Special Requests</a>
+            <a href="revenue.html"><i class="bi bi-graph-up"></i> Revenue</a>
+            <a href="expenses.html"><i class="bi bi-wallet2"></i> Expenses</a>
+            <a href="delivery-areas.html"><i class="bi bi-geo-alt"></i> Delivery Areas</a>
+            <a href="reviews.html"><i class="bi bi-star"></i> Reviews</a>
+
+            <a href="#" id="logoutBtn">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+
+            <div class="mb-4">
+                <span class="eyebrow">TIFFINHUB ADMIN</span>
+                <h1>Manage Food</h1>
+                <p>Add, update and manage your food items.</p>
+            </div>
+
+            <div class="panel-card">
+
+                <h4 id="formHeading">Add a food item</h4>
+
+                <!-- Food Form -->
+                <form id="foodForm" class="row g-3 mb-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Food Name</label>
+                        <input
+                            class="form-control"
+                            id="foodName"
+                            placeholder="Enter food name"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Price (₹)</label>
+                        <input
+                            class="form-control"
+                            id="foodPrice"
+                            type="number"
+                            min="1"
+                            step="0.01"
+                            placeholder="Enter price"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="foodCategory" required>
+                            <option value="">Loading categories...</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Food Description</label>
+                        <textarea
+                            class="form-control"
+                            id="foodDescription"
+                            rows="2"
+                            placeholder="Enter food description"
+                        ></textarea>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Food Image</label>
+                        <input
+                            class="form-control"
+                            id="foodImage"
+                            placeholder="Enter image URL or filename"
+                        >
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Food Type</label>
+                        <select class="form-select" id="foodType" required>
+                            <option value="veg">Vegetarian</option>
+                            <option value="non-veg">Non-Vegetarian</option>
+                            <option value="jain">Jain</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Availability</label>
+                        <select class="form-select" id="foodAvailability">
+                            <option value="1">Available</option>
+                            <option value="0">Unavailable</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button class="btn btn-brand w-100" id="submitBtn" type="submit">
+                            Add Food
+                        </button>
+                    </div>
+
+                    <div class="col-12" id="cancelEditBox" style="display:none;">
+                        <button type="button" class="btn btn-secondary btn-sm" id="cancelEditBtn">
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                </form>
+
+                <div id="formMessage" class="alert d-none"></div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+
+                    <h4 class="mb-0">Food Items</h4>
+
+                    <span class="badge text-bg-warning" id="foodCount">
+                        0 Foods
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="foodSearch"
+                        placeholder="Search food by name or category..."
+                    >
+                </div>
+
+                <div id="loadingMessage" class="text-center py-3">
+                    Loading food items...
+                </div>
+
+                <div id="errorMessage" class="alert alert-danger d-none"></div>
+
+                <div id="adminFoodList"></div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // HTML Elements
+            const foodForm = document.getElementById("foodForm");
+            const foodName = document.getElementById("foodName");
+            const foodPrice = document.getElementById("foodPrice");
+            const foodCategory = document.getElementById("foodCategory");
+            const foodDescription = document.getElementById("foodDescription");
+            const foodImage = document.getElementById("foodImage");
+            const foodType = document.getElementById("foodType");
+            const foodAvailability = document.getElementById("foodAvailability");
+
+            const adminFoodList = document.getElementById("adminFoodList");
+            const foodCount = document.getElementById("foodCount");
+            const foodSearch = document.getElementById("foodSearch");
+
+            const submitBtn = document.getElementById("submitBtn");
+            const formHeading = document.getElementById("formHeading");
+            const cancelEditBox = document.getElementById("cancelEditBox");
+
+            const loadingMessage = document.getElementById("loadingMessage");
+            const errorMessage = document.getElementById("errorMessage");
+            const formMessage = document.getElementById("formMessage");
+
+            const token = sessionStorage.getItem("tiffinHubToken");
+
+            const API_URL = "http://localhost:5000/api";
+
+            let adminFoods = [];
+            let categories = [];
+            let editId = null;
+
+            // HTML Escape
+            function escapeHTML(value) {
+
+                return String(value ?? "").replace(/[&<>"']/g, character => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                })[character]);
+
+            }
+
+            // API Request Helper
+            async function apiRequest(url, options = {}) {
+
+                const response = await fetch(url, {
+                    ...options,
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        ...(options.body ? {
+                            "Content-Type": "application/json"
+                        } : {}),
+                        ...options.headers
+                    }
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "Something went wrong!");
+                }
+
+                return result;
+
+            }
+
+            // Show Form Message
+            function showFormMessage(message, type = "success") {
+
+                formMessage.textContent = message;
+
+                formMessage.className = `alert alert-${type}`;
+
+            }
+
+            // Load Categories
+            async function loadCategories() {
+
+                try {
+
+                    const result = await apiRequest(`${API_URL}/categories`);
+
+                    categories = result.data || [];
+
+                    foodCategory.innerHTML = `
+                        <option value="">Select Category</option>
+                        ${categories.map(category => `
+                            <option value="${category.id}">
+                                ${escapeHTML(category.category_name)}
+                            </option>
+                        `).join("")}
+                    `;
+
+                } catch (error) {
+
+                    foodCategory.innerHTML = `
+                        <option value="">Unable to load categories</option>
+                    `;
+
+                    errorMessage.textContent = error.message;
+                    errorMessage.classList.remove("d-none");
+
+                }
+
+            }
+
+            // Load Foods
+            async function loadFoods() {
+
+                try {
+
+                    loadingMessage.classList.remove("d-none");
+                    errorMessage.classList.add("d-none");
+
+                    const result = await apiRequest(`${API_URL}/foods`);
+
+                    adminFoods = result.data || [];
+
+                    loadingMessage.classList.add("d-none");
+
+                    displayFoods(adminFoods);
+
+                } catch (error) {
+
+                    loadingMessage.classList.add("d-none");
+
+                    errorMessage.textContent = error.message;
+                    errorMessage.classList.remove("d-none");
+
+                }
+
+            }
+
+            // Display Foods
+            function displayFoods(list) {
+
+                foodCount.textContent = `${list.length} Foods`;
+
+                if (list.length === 0) {
+
+                    adminFoodList.innerHTML = `
+                        <p class="text-center py-4">
+                            No food items found.
+                        </p>
+                    `;
+
+                    return;
+                }
+
+                adminFoodList.innerHTML = list.map(food => {
+
+                    const available = Number(food.is_available) === 1;
+
+                    return `
+
+                        <div class="admin-list-row">
+
+                            <span>
+
+                                <strong>
+                                    ${escapeHTML(food.food_name)}
+                                </strong>
+
+                                <small>
+                                    ${escapeHTML(food.category_name || "Category")}
+                                    • ₹${escapeHTML(food.price)}
+                                </small>
+
+                                <small>
+                                    ${escapeHTML(food.food_type || "veg")}
+                                    •
+                                    ${available ? "Available" : "Unavailable"}
+                                </small>
+
+                            </span>
+
+                            <div class="d-flex gap-2 flex-wrap">
+
+                                <button
+                                    class="btn btn-sm btn-outline-primary"
+                                    data-action="edit"
+                                    data-id="${Number(food.id)}"
+                                >
+                                    Edit
+                                </button>
+
+                                <button
+                                    class="btn btn-sm btn-outline-success"
+                                    data-action="availability"
+                                    data-id="${Number(food.id)}"
+                                >
+                                    ${available ? "Make Unavailable" : "Make Available"}
+                                </button>
+
+                                <button
+                                    class="btn btn-sm btn-outline-danger"
+                                    data-action="delete"
+                                    data-id="${Number(food.id)}"
+                                >
+                                    Delete
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }).join("");
+
+            }
+
+            // Add or Update Food
+            foodForm.addEventListener("submit", async event => {
+
+                event.preventDefault();
+
+                if (!token) {
+                    alert("Admin token not found. Please login again.");
+                    return;
+                }
+
+                if (!foodCategory.value) {
+                    alert("Please select a food category.");
+                    return;
+                }
+
+                const foodData = {
+
+                    food_name: foodName.value.trim(),
+
+                    category_id: Number(foodCategory.value),
+
+                    description: foodDescription.value.trim(),
+
+                    price: Number(foodPrice.value),
+
+                    image: foodImage.value.trim(),
+
+                    food_type: foodType.value,
+
+                    is_available: Number(foodAvailability.value)
+
+                };
+
+                try {
+
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = editId !== null ? "Updating..." : "Adding...";
+
+                    if (editId !== null) {
+
+                        await apiRequest(`${API_URL}/foods/${editId}`, {
+                            method: "PUT",
+                            body: JSON.stringify(foodData)
+                        });
+
+                        showFormMessage("Food item updated successfully!");
+
+                    } else {
+
+                        await apiRequest(`${API_URL}/foods`, {
+                            method: "POST",
+                            body: JSON.stringify(foodData)
+                        });
+
+                        showFormMessage("Food item added successfully!");
+
+                    }
+
+                    resetForm();
+
+                    await loadFoods();
+
+                } catch (error) {
+
+                    showFormMessage(error.message, "danger");
+
+                } finally {
+
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = editId !== null ? "Update Food" : "Add Food";
+
+                }
+
+            });
+
+            // Edit Food
+            function editFood(id) {
+
+                const food = adminFoods.find(item => Number(item.id) === Number(id));
+
+                if (!food) return;
+
+                foodName.value = food.food_name;
+                foodPrice.value = food.price;
+                foodCategory.value = food.category_id;
+                foodDescription.value = food.description || "";
+                foodImage.value = food.image || "";
+                foodType.value = food.food_type || "veg";
+                foodAvailability.value = Number(food.is_available);
+
+                editId = Number(food.id);
+
+                formHeading.textContent = "Edit Food Item";
+                submitBtn.textContent = "Update Food";
+                cancelEditBox.style.display = "block";
+
+                foodForm.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
+
+            // Reset Form
+            function resetForm() {
+
+                editId = null;
+
+                foodForm.reset();
+
+                formHeading.textContent = "Add a food item";
+                submitBtn.textContent = "Add Food";
+
+                cancelEditBox.style.display = "none";
+
+                formMessage.classList.add("d-none");
+
+            }
+
+            document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+
+            // Delete Food
+            async function deleteFood(id) {
+
+                const confirmed = confirm(
+                    "Are you sure you want to delete this food item?"
+                );
+
+                if (!confirmed) return;
+
+                try {
+
+                    await apiRequest(`${API_URL}/foods/${id}`, {
+                        method: "DELETE"
+                    });
+
+                    if (editId === Number(id)) {
+                        resetForm();
+                    }
+
+                    showFormMessage("Food item deleted successfully!");
+
+                    await loadFoods();
+
+                } catch (error) {
+
+                    showFormMessage(error.message, "danger");
+
+                }
+
+            }
+
+            // Toggle Food Availability
+            async function toggleAvailability(id) {
+
+                const food = adminFoods.find(item => Number(item.id) === Number(id));
+
+                if (!food) return;
+
+                const updatedAvailability =
+                    Number(food.is_available) === 1 ? 0 : 1;
+
+                const foodData = {
+
+                    food_name: food.food_name,
+
+                    category_id: food.category_id,
+
+                    description: food.description || "",
+
+                    price: Number(food.price),
+
+                    image: food.image || "",
+
+                    food_type: food.food_type || "veg",
+
+                    is_available: updatedAvailability
+
+                };
+
+                try {
+
+                    await apiRequest(`${API_URL}/foods/${id}`, {
+                        method: "PUT",
+                        body: JSON.stringify(foodData)
+                    });
+
+                    await loadFoods();
+
+                } catch (error) {
+
+                    showFormMessage(error.message, "danger");
+
+                }
+
+            }
+
+            // Food Button Clicks
+            adminFoodList.addEventListener("click", event => {
+
+                const button = event.target.closest("button[data-action]");
+
+                if (!button) return;
+
+                const id = Number(button.dataset.id);
+                const action = button.dataset.action;
+
+                if (action === "edit") {
+                    editFood(id);
+                }
+
+                if (action === "delete") {
+                    deleteFood(id);
+                }
+
+                if (action === "availability") {
+                    toggleAvailability(id);
+                }
+
+            });
+
+            // Search Food
+            foodSearch.addEventListener("input", () => {
+
+                const searchValue = foodSearch.value.toLowerCase().trim();
+
+                const filteredFoods = adminFoods.filter(food => {
+
+                    return (
+                        String(food.food_name || "").toLowerCase().includes(searchValue) ||
+                        String(food.category_name || "").toLowerCase().includes(searchValue)
+                    );
+
+                });
+
+                displayFoods(filteredFoods);
+
+            });
+
+            // Logout
+            document.getElementById("logoutBtn").addEventListener("click", event => {
+
+                event.preventDefault();
+
+                sessionStorage.removeItem("tiffinHubAdmin");
+                sessionStorage.removeItem("tiffinHubToken");
+                sessionStorage.removeItem("tiffinHubUser");
+
+                window.location.href = "login.html";
+
+            });
+
+            // Initial Load
+            async function initializePage() {
+
+                if (!token) {
+
+                    loadingMessage.classList.add("d-none");
+
+                    errorMessage.textContent = "Admin token not found. Please login again.";
+                    errorMessage.classList.remove("d-none");
+
+                    return;
+
+                }
+
+                await loadCategories();
+
+                await loadFoods();
+
+            }
+
+            initializePage();
+
+        });
+
+    </script>
+
+</body>
+</html>

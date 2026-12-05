@@ -1,0 +1,805 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My Profile | TiffinHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        /* PROFILE PAGE */
+
+        .profile-page {
+            background: #fffaf2;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .profile-wrapper {
+            width: 100%;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            width: 100%;
+            background: #fff;
+            border: 1px solid #f0e5d7;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(74, 40, 24, 0.05);
+        }
+
+        /* PROFILE COVER */
+
+        .profile-cover {
+            background: linear-gradient(120deg, #4a2818, #8b4c26);
+            padding: 32px;
+            color: #fff;
+            text-align: left;
+        }
+
+        .profile-avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #fff0dc;
+            color: #e98523;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin-bottom: 15px;
+            border: 4px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .profile-cover h3 {
+            font-family: "Poppins", sans-serif;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .profile-cover p {
+            color: #f8dfc6;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* FORM AREA */
+
+        .profile-form-area {
+            padding: 32px;
+            text-align: left;
+        }
+
+        .profile-section-title {
+            font-family: "Poppins", sans-serif;
+            color: #4a2818;
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        .profile-section-subtitle {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .profile-field {
+            margin-bottom: 21px;
+        }
+
+        .profile-field .form-label {
+            display: block;
+            font-weight: 600;
+            color: #4a2818;
+            font-size: 13px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        /* INPUTS */
+
+        .profile-input-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .profile-input-wrap > i {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            color: #e98523;
+            z-index: 2;
+        }
+
+        .profile-input-wrap .form-control {
+            width: 100%;
+            padding: 12px 14px 12px 43px;
+            border-radius: 10px;
+            border: 1px solid #eadfd2;
+            font-size: 14px;
+            min-height: 48px;
+            text-align: left !important;
+            background-color: white;
+        }
+
+        .profile-input-wrap textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+            text-align: left !important;
+        }
+
+        .profile-input-wrap .form-control:focus {
+            border-color: #f28c28;
+            box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.12);
+        }
+
+        .profile-input-wrap .form-control[readonly] {
+            background: #f8f5f0;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        /* PROFILE NOTE */
+
+        .profile-note {
+            background: #fff7e8;
+            border: 1px solid #f5e5cd;
+            border-radius: 11px;
+            padding: 13px 15px;
+            color: #806344;
+            font-size: 12px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .profile-note i {
+            color: #e98523;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        /* SAVE BUTTON */
+
+        .profile-save-btn {
+            min-width: 170px;
+            min-height: 46px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #profileMessage {
+            border-radius: 10px;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        /* =================================
+           TABLET RESPONSIVE
+        ================================= */
+
+        @media (min-width: 576px) and (max-width: 991.98px) {
+
+            .profile-wrapper {
+                max-width: 760px;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .profile-cover {
+                text-align: center;
+                padding: 30px;
+            }
+
+            .profile-avatar {
+                margin: 0 auto 15px;
+            }
+
+            .profile-cover h3,
+            .profile-cover p {
+                text-align: center;
+            }
+
+            .profile-form-area {
+                padding: 28px;
+            }
+
+            .profile-section-title,
+            .profile-section-subtitle {
+                text-align: center;
+            }
+
+            .profile-save-btn {
+                min-width: 200px;
+            }
+        }
+
+        /* =================================
+           MOBILE RESPONSIVE
+        ================================= */
+
+        @media (max-width: 575.98px) {
+
+            .profile-page {
+                padding: 35px 0;
+            }
+
+            .profile-wrapper {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .profile-card {
+                border-radius: 16px;
+            }
+
+            .profile-cover {
+                padding: 25px 15px;
+                text-align: center;
+            }
+
+            .profile-avatar {
+                width: 68px;
+                height: 68px;
+                font-size: 30px;
+                margin: 0 auto 13px;
+            }
+
+            .profile-cover h3 {
+                font-size: 21px;
+                text-align: center;
+            }
+
+            .profile-cover p {
+                text-align: center;
+            }
+
+            .profile-form-area {
+                padding: 22px 16px;
+                text-align: center;
+            }
+
+            .profile-section-title,
+            .profile-section-subtitle {
+                text-align: center;
+            }
+
+            .profile-field {
+                margin-bottom: 19px;
+            }
+
+            .profile-field .form-label {
+                text-align: center;
+            }
+
+            .profile-input-wrap .form-control {
+                min-height: 46px;
+                font-size: 14px;
+                text-align: left !important;
+            }
+
+            .profile-input-wrap textarea.form-control {
+                min-height: 100px;
+                text-align: left !important;
+            }
+
+            .profile-note {
+                text-align: left;
+                font-size: 12px;
+            }
+
+            .profile-save-btn {
+                width: 100%;
+                min-height: 48px;
+            }
+
+            #profileMessage {
+                text-align: center;
+            }
+        }
+
+        /* EXTRA SMALL MOBILE */
+
+        @media (max-width: 360px) {
+
+            .profile-wrapper {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .profile-form-area {
+                padding: 18px 12px;
+            }
+
+            .profile-cover h3 {
+                font-size: 19px;
+            }
+
+            .profile-section-title {
+                font-size: 17px;
+            }
+        }
+    </style>
+    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
+    <link rel="apple-touch-icon" href="../../images/favicon.png">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#siteNav"
+                aria-controls="siteNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="siteNav">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menu</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="subscription.html">Subscriptions</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-orders.html">My Orders</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            Cart
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE BANNER -->
+
+    <header class="page-banner">
+        <div class="container">
+
+            <span class="eyebrow">CUSTOMER AREA</span>
+
+            <h1>My Profile</h1>
+
+            <p>Manage your personal information and delivery address.</p>
+
+        </div>
+    </header>
+
+    <!-- PROFILE CONTENT -->
+
+    <main class="section-space profile-page">
+
+        <div class="container profile-wrapper">
+
+            <div class="profile-card">
+
+                <!-- PROFILE COVER -->
+
+                <div class="profile-cover">
+
+                    <div class="profile-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <h3>Personal Information</h3>
+
+                    <p>Keep your account details updated.</p>
+
+                </div>
+
+                <!-- PROFILE FORM -->
+
+                <div class="profile-form-area">
+
+                    <div id="profileMessage" class="alert d-none"></div>
+
+                    <h4 class="profile-section-title">
+                        Account Details
+                    </h4>
+
+                    <p class="profile-section-subtitle">
+                        Update your information for a better delivery experience.
+                    </p>
+
+                    <form id="profileForm">
+
+                        <!-- FULL NAME -->
+
+                        <div class="profile-field">
+
+                            <label class="form-label" for="profileName">
+                                Full Name
+                            </label>
+
+                            <div class="profile-input-wrap">
+
+                                <i class="bi bi-person"></i>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="profileName"
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+
+                            </div>
+                        </div>
+
+                        <!-- EMAIL -->
+
+                        <div class="profile-field">
+
+                            <label class="form-label" for="profileEmail">
+                                Email Address
+                            </label>
+
+                            <div class="profile-input-wrap">
+
+                                <i class="bi bi-envelope"></i>
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    id="profileEmail"
+                                    placeholder="Your email address"
+                                    readonly
+                                >
+
+                            </div>
+
+                            <small class="text-muted mt-2 d-block">
+                                Your registered email address cannot be changed here.
+                            </small>
+
+                        </div>
+
+                        <!-- PHONE -->
+
+                        <div class="profile-field">
+
+                            <label class="form-label" for="profilePhone">
+                                Mobile Number
+                            </label>
+
+                            <div class="profile-input-wrap">
+
+                                <i class="bi bi-telephone"></i>
+
+                                <input
+                                    type="tel"
+                                    class="form-control"
+                                    id="profilePhone"
+                                    maxlength="10"
+                                    placeholder="Enter mobile number"
+                                    required
+                                >
+
+                            </div>
+                        </div>
+
+                        <!-- ADDRESS -->
+
+                        <div class="profile-field">
+
+                            <label class="form-label" for="profileAddress">
+                                Default Delivery Address
+                            </label>
+
+                            <div class="profile-input-wrap">
+
+                                <i class="bi bi-geo-alt"></i>
+
+                                <textarea
+                                    class="form-control"
+                                    id="profileAddress"
+                                    rows="3"
+                                    placeholder="Enter your complete delivery address"
+                                ></textarea>
+
+                            </div>
+                        </div>
+
+                        <!-- SECURITY NOTE -->
+
+                        <div class="profile-note mb-4">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            <span>
+                                Your profile information is saved securely in the database.
+                                Keep your phone number and delivery address updated.
+                            </span>
+
+                        </div>
+
+                        <!-- SAVE BUTTON -->
+
+                        <button
+                            type="submit"
+                            class="btn btn-brand profile-save-btn"
+                            id="saveProfileBtn"
+                        >
+                            <i class="bi bi-check-circle me-1"></i>
+                            Save Profile
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <a class="navbar-brand footer-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+                    <p class="mt-2">
+                        Homemade Happiness, Delivered.
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p>
+                        <i class="bi bi-telephone"></i>
+                        +91 63524 88629
+                    </p>
+
+                    <p>
+                        <i class="bi bi-envelope"></i>
+                        khushi.bhargav1216@gmail.com
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 TiffinHub. All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+
+    <script>
+        const API_URL = "http://localhost:5000/api";
+
+        const profileForm = document.getElementById("profileForm");
+        const profileName = document.getElementById("profileName");
+        const profileEmail = document.getElementById("profileEmail");
+        const profilePhone = document.getElementById("profilePhone");
+        const profileAddress = document.getElementById("profileAddress");
+        const profileMessage = document.getElementById("profileMessage");
+        const saveProfileBtn = document.getElementById("saveProfileBtn");
+
+        const token = sessionStorage.getItem("tiffinHubToken");
+
+        const savedUser = JSON.parse(
+            sessionStorage.getItem("tiffinHubUser") || "{}"
+        );
+
+        // SHOW MESSAGE
+
+        function showMessage(message, type) {
+            profileMessage.textContent = message;
+            profileMessage.className = "alert alert-" + type;
+        }
+
+        // LOAD PROFILE
+
+        async function loadProfile() {
+
+            if (!token) {
+                showMessage("Please login to view your profile.", "warning");
+                profileForm.style.display = "none";
+                return;
+            }
+
+            if (!savedUser.id) {
+                showMessage("User ID not found. Please login again.", "danger");
+                profileForm.style.display = "none";
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    `${API_URL}/users/${savedUser.id}`,
+                    {
+                        method: "GET",
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "Unable to load profile.");
+                }
+
+                const user = result.data;
+
+                profileName.value = user.full_name || "";
+                profileEmail.value = user.email || "";
+                profilePhone.value = user.phone || "";
+                profileAddress.value = user.address || "";
+
+                // UPDATE SESSION USER
+
+                savedUser.name = user.full_name;
+                savedUser.full_name = user.full_name;
+                savedUser.email = user.email;
+                savedUser.phone = user.phone;
+                savedUser.address = user.address;
+
+                sessionStorage.setItem(
+                    "tiffinHubUser",
+                    JSON.stringify(savedUser)
+                );
+
+            } catch (error) {
+
+                showMessage(error.message, "danger");
+
+            }
+        }
+
+        // UPDATE PROFILE
+
+        profileForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            if (!token || !savedUser.id) {
+                showMessage("Please login again.", "warning");
+                return;
+            }
+
+            const profileData = {
+                full_name: profileName.value.trim(),
+                phone: profilePhone.value.trim(),
+                address: profileAddress.value.trim()
+            };
+
+            if (!profileData.full_name || !profileData.phone) {
+                showMessage("Name and phone are required.", "warning");
+                return;
+            }
+
+            try {
+
+                saveProfileBtn.disabled = true;
+
+                saveProfileBtn.innerHTML = `
+                    <span class="spinner-border spinner-border-sm me-2"></span>
+                    Saving...
+                `;
+
+                const response = await fetch(
+                    `${API_URL}/users/${savedUser.id}`,
+                    {
+                        method: "PUT",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: "Bearer " + token
+                        },
+
+                        body: JSON.stringify(profileData)
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "Profile update failed.");
+                }
+
+                // UPDATE SESSION USER
+
+                savedUser.name = profileData.full_name;
+                savedUser.full_name = profileData.full_name;
+                savedUser.phone = profileData.phone;
+                savedUser.address = profileData.address;
+
+                sessionStorage.setItem(
+                    "tiffinHubUser",
+                    JSON.stringify(savedUser)
+                );
+
+                showMessage(
+                    "Profile updated successfully!",
+                    "success"
+                );
+
+            } catch (error) {
+
+                showMessage(error.message, "danger");
+
+            } finally {
+
+                saveProfileBtn.disabled = false;
+
+                saveProfileBtn.innerHTML = `
+                    <i class="bi bi-check-circle me-1"></i>
+                    Save Profile
+                `;
+            }
+        });
+
+        // PAGE LOAD
+
+        loadProfile();
+    </script>
+
+</body>
+</html>

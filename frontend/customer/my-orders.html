@@ -1,0 +1,1153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My Orders | TiffinHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+
+        .orders-page {
+            background: #fffaf2;
+        }
+
+        .orders-wrapper {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .orders-panel {
+            background: #fff;
+            border: 1px solid #f0e5d7;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 30px rgba(74, 40, 24, 0.05);
+        }
+
+        .orders-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .orders-heading h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #4a2818;
+            margin: 0;
+        }
+
+        .orders-heading p {
+            color: #888;
+            font-size: 13px;
+            margin: 5px 0 0;
+        }
+
+        .orders-heading-icon {
+            width: 45px;
+            height: 45px;
+            background: #fff0dc;
+            color: #e98523;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        /* ORDER CARD */
+
+        .order-card {
+            border: 1px solid #eee4d8;
+            border-radius: 17px;
+            padding: 23px;
+            margin-bottom: 18px;
+            background: #fff;
+            transition: 0.25s ease;
+        }
+
+        .order-card:hover {
+            border-color: #f2c28c;
+            box-shadow: 0 7px 22px rgba(74, 40, 24, 0.06);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .order-number {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #4a2818;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .order-number-label {
+            color: #999;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 5px;
+        }
+
+        /* ORDER INFORMATION */
+
+        .order-info {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .order-info-box {
+            background: #fffaf2;
+            padding: 14px;
+            border-radius: 12px;
+            min-width: 0;
+        }
+
+        .order-info-box p {
+            color: #999;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .order-info-box strong {
+            color: #4a2818;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .order-info-box i {
+            color: #e98523;
+            margin-right: 5px;
+        }
+
+        /* BADGES */
+
+        .order-card .badge {
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ACTIONS */
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .order-actions .btn {
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 12px;
+            padding: 9px 14px;
+        }
+
+        /* DETAILS */
+
+        .order-details {
+            background: #fffaf2;
+            border: 1px solid #f1e7d9;
+            border-radius: 13px;
+            padding: 20px;
+            margin-top: 18px;
+        }
+
+        .order-details h6 {
+            color: #4a2818;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .food-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee4d8;
+            font-size: 13px;
+        }
+
+        .food-row:last-child {
+            border-bottom: none;
+        }
+
+        .food-row strong {
+            color: #4a2818;
+        }
+
+        /* TRACKING */
+
+        .tracking {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            margin-top: 25px;
+            position: relative;
+        }
+
+        .tracking-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+        }
+
+        .tracking-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #eee9e2;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 9px;
+            font-size: 15px;
+            border: 3px solid #fffaf2;
+        }
+
+        .tracking-step.completed .tracking-icon {
+            background: #f28c28;
+            color: white;
+        }
+
+        .tracking-step.active .tracking-icon {
+            background: #4a2818;
+            color: white;
+        }
+
+        .tracking-step small {
+            font-size: 10px;
+            display: block;
+            color: #888;
+            line-height: 1.4;
+        }
+
+        .tracking-step.completed small,
+        .tracking-step.active small {
+            color: #4a2818;
+            font-weight: 700;
+        }
+
+        .tracking-cancelled {
+            color: #dc3545;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-orders {
+            text-align: center;
+            padding: 55px 20px;
+            background: #fffdf9;
+            border: 2px dashed #efdfcc;
+            border-radius: 16px;
+        }
+
+        .empty-orders i {
+            font-size: 52px;
+            color: #f28c28;
+        }
+
+        .empty-orders h5 {
+            color: #4a2818;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .empty-orders p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 767px) {
+
+            .orders-panel {
+                padding: 20px;
+            }
+
+            .orders-heading {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .order-card {
+                padding: 18px;
+            }
+
+            .order-header {
+                align-items: flex-start;
+            }
+
+            .order-info {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .order-info-box {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .order-info-box p {
+                margin: 0;
+            }
+
+            .tracking-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 12px;
+            }
+
+            .tracking-step small {
+                font-size: 9px;
+            }
+
+            .order-details {
+                padding: 15px;
+            }
+
+        }
+
+        @media(max-width: 420px) {
+
+            .orders-panel {
+                padding: 14px;
+            }
+
+            .order-card {
+                padding: 14px;
+            }
+
+            .order-number {
+                font-size: 13px;
+            }
+
+            .order-actions .btn {
+                flex: 1;
+                padding: 9px 7px;
+                font-size: 11px;
+            }
+
+            .tracking {
+                gap: 2px;
+            }
+
+            .tracking-icon {
+                width: 27px;
+                height: 27px;
+                font-size: 10px;
+            }
+
+            .tracking-step small {
+                font-size: 8px;
+            }
+
+            .food-row {
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
+    <link rel="apple-touch-icon" href="../../images/favicon.png">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#siteNav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="siteNav">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menu</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="subscription.html">Subscriptions</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="my-orders.html">My Orders</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            Cart
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE BANNER -->
+
+    <header class="page-banner">
+
+        <div class="container">
+
+            <span class="eyebrow">ORDER HISTORY</span>
+
+            <h1>Your Orders</h1>
+
+            <p>Track your homemade meals and check your order details.</p>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="section-space orders-page">
+
+        <div class="container orders-wrapper">
+
+            <div class="orders-panel">
+
+                <div class="orders-heading">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="orders-heading-icon">
+                            <i class="bi bi-bag-check"></i>
+                        </div>
+
+                        <div>
+                            <h4>Order History</h4>
+                            <p>All your recent orders in one place</p>
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-outline-brand btn-sm"
+                        id="refreshBtn"
+                        onclick="renderMyOrders()">
+
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Refresh
+
+                    </button>
+
+                </div>
+
+
+                <div id="ordersMessage" class="small mb-3"></div>
+
+
+                <div id="ordersContainer">
+
+                    <div class="text-center py-4">
+
+                        <div class="spinner-border" role="status"></div>
+
+                        <p class="mt-2">Loading your orders...</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <a class="navbar-brand footer-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+                    <p class="mt-2">Homemade Happiness, Delivered.</p>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <p>
+                        <i class="bi bi-telephone"></i>
+                        +91 63524 88629
+                    </p>
+
+                    <p>
+                        <i class="bi bi-envelope"></i>
+                        khushi.bhargav1216@gmail.com
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+                © 2026 TiffinHub. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+
+
+    <script>
+
+        const API_URL = "http://localhost:5000/api";
+
+        let orders = [];
+
+
+        // MONEY FORMAT
+
+        function money(amount) {
+            return "₹" + Number(amount || 0).toLocaleString("en-IN");
+        }
+
+
+        // DATE FORMAT
+
+        function formatDate(date) {
+
+            if (!date) return "Date not available";
+
+            return new Date(date).toLocaleString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+        }
+
+
+        // SAFE TEXT
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+
+        }
+
+
+        // STATUS BADGE
+
+        function statusBadge(status) {
+
+            const value = String(status || "placed").toLowerCase();
+
+            const statusClasses = {
+                placed: "text-bg-warning",
+                confirmed: "text-bg-info",
+                preparing: "text-bg-primary",
+                out_for_delivery: "text-bg-primary",
+                delivered: "text-bg-success",
+                cancelled: "text-bg-danger"
+            };
+
+            const label = value.replaceAll("_", " ").toUpperCase();
+
+            return `
+                <span class="badge ${statusClasses[value] || "text-bg-secondary"}">
+                    ${escapeHTML(label)}
+                </span>
+            `;
+
+        }
+
+
+        // GET ORDER ITEMS
+
+        function getOrderItems(order) {
+
+            return order.items ||
+                order.order_items ||
+                order.orderItems ||
+                [];
+
+        }
+
+
+        // ORDER TRACKING
+
+        function trackingHTML(status) {
+
+            const steps = [
+                { name: "Placed", icon: "bi-receipt" },
+                { name: "Confirmed", icon: "bi-check-circle" },
+                { name: "Preparing", icon: "bi-fire" },
+                { name: "Out for Delivery", icon: "bi-bicycle" },
+                { name: "Delivered", icon: "bi-house-check" }
+            ];
+
+            const currentStatus = String(status || "placed").toLowerCase();
+
+            if (currentStatus === "cancelled") {
+                return `
+                    <p class="tracking-cancelled mt-3 mb-0">
+                        <i class="bi bi-x-circle"></i>
+                        This order has been cancelled.
+                    </p>
+                `;
+            }
+
+            const currentIndex = [
+                "placed",
+                "confirmed",
+                "preparing",
+                "out_for_delivery",
+                "delivered"
+            ].indexOf(currentStatus);
+
+            return `
+                <div class="tracking">
+                    ${steps.map((step, index) => {
+
+                        let className = "";
+
+                        if (index < currentIndex) {
+                            className = "completed";
+                        } else if (index === currentIndex) {
+                            className = "active";
+                        }
+
+                        return `
+                            <div class="tracking-step ${className}">
+                                <div class="tracking-icon">
+                                    <i class="bi ${step.icon}"></i>
+                                </div>
+                                <small>${step.name}</small>
+                            </div>
+                        `;
+
+                    }).join("")}
+                </div>
+            `;
+
+        }
+
+
+        // ORDER DETAILS
+
+        function orderDetailsHTML(order) {
+
+            const items = getOrderItems(order);
+
+            const itemsHTML = items.length
+                ? items.map(item => {
+
+                    const name =
+                        item.food_name ||
+                        item.name ||
+                        item.food?.food_name ||
+                        "Food item";
+
+                    const quantity = Number(item.quantity || 0);
+
+                    const price = Number(
+                        item.price ||
+                        item.food_price ||
+                        item.food?.price ||
+                        0
+                    );
+
+                    const total = Number(
+                        item.subtotal ?? price * quantity
+                    );
+
+                    return `
+                        <div class="food-row">
+                            <div>
+                                <strong>${escapeHTML(name)}</strong>
+                                <p class="small muted mb-0">
+                                    Quantity: ${quantity} × ${money(price)}
+                                </p>
+                            </div>
+                            <strong>${money(total)}</strong>
+                        </div>
+                    `;
+
+                }).join("")
+                : `<p class="muted mb-0">Food item details are not available.</p>`;
+
+
+            return `
+                <div class="order-details">
+
+                    <h6 class="mb-3">Food Details</h6>
+
+                    ${itemsHTML}
+
+                    <hr>
+
+                    <p class="mb-2">
+                        <strong>Delivery Address:</strong>
+                        ${escapeHTML(order.delivery_address || "Not available")}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Payment Status:</strong>
+                        ${escapeHTML(order.payment_status || "Pending")}
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Delivery Charge:</strong>
+                        ${money(order.delivery_charge)}
+                    </p>
+
+                    <h6 class="mt-4 mb-2">Order Tracking</h6>
+
+                    ${trackingHTML(order.order_status)}
+
+                </div>
+            `;
+
+        }
+
+
+        // TOGGLE ORDER DETAILS
+
+        function toggleDetails(index) {
+
+            const details = document.getElementById("orderDetails" + index);
+
+            const button = document.getElementById("detailsBtn" + index);
+
+            if (details.style.display === "none") {
+
+                details.style.display = "block";
+
+                button.innerHTML = `
+                    <i class="bi bi-eye-slash"></i>
+                    Hide Details
+                `;
+
+            } else {
+
+                details.style.display = "none";
+
+                button.innerHTML = `
+                    <i class="bi bi-eye"></i>
+                    View Details
+                `;
+
+            }
+
+        }
+
+
+        // CANCEL ORDER
+
+        async function cancelOrder(orderId, orderNumber) {
+
+            const confirmed = confirm(
+                "Are you sure you want to cancel order " +
+                orderNumber + "?"
+            );
+
+            if (!confirmed) return;
+
+            const token = sessionStorage.getItem("tiffinHubToken");
+
+            if (!token) {
+                alert("Please login again.");
+                return;
+            }
+
+            const button = document.getElementById("cancelBtn" + orderId);
+
+            if (button) {
+                button.disabled = true;
+                button.innerHTML = `
+                    <span class="spinner-border spinner-border-sm"></span>
+                    Cancelling...
+                `;
+            }
+
+            try {
+
+                const response = await fetch(
+                    `${API_URL}/orders/${orderId}/cancel`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": "Bearer " + token
+                        }
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.message || "Unable to cancel order."
+                    );
+                }
+
+                alert("Your order has been cancelled successfully!");
+
+                await renderMyOrders();
+
+            } catch (error) {
+
+                console.error("Cancel Order Error:", error);
+
+                alert(error.message);
+
+                if (button) {
+                    button.disabled = false;
+                    button.innerHTML = `
+                        <i class="bi bi-x-circle"></i>
+                        Cancel Order
+                    `;
+                }
+
+            }
+
+        }
+
+
+        // RENDER ORDERS
+
+        function renderOrders() {
+
+            const container = document.getElementById("ordersContainer");
+
+            if (!orders.length) {
+
+                container.innerHTML = `
+                    <div class="empty-orders">
+                        <i class="bi bi-bag-x"></i>
+                        <h5 class="mt-3">No Orders Yet</h5>
+                        <p>Your placed orders will appear here.</p>
+                        <a href="menu.html" class="btn btn-brand mt-2">
+                            Explore Menu
+                        </a>
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML = orders.map((order, index) => {
+
+                const orderId = Number(order.id || order.order_id);
+
+                const orderNumber =
+                    order.order_number ||
+                    order.order_id ||
+                    order.id ||
+                    "N/A";
+
+                const orderStatus = String(
+                    order.order_status || "placed"
+                ).toLowerCase();
+
+                const total = order.final_amount ??
+                    order.total_amount ??
+                    order.totalAmount ??
+                    0;
+
+                const orderDate = order.created_at || order.order_date;
+
+                const canCancel = orderStatus === "placed";
+
+
+                return `
+                    <div class="order-card">
+
+                        <div class="order-header">
+
+                            <div>
+                                <p class="order-number-label">Order ID</p>
+                                <strong class="order-number">
+                                    ${escapeHTML(orderNumber)}
+                                </strong>
+                            </div>
+
+                            ${statusBadge(orderStatus)}
+
+                        </div>
+
+
+                        <div class="order-info">
+
+                            <div class="order-info-box">
+                                <p>
+                                    <i class="bi bi-calendar3"></i>
+                                    Order Date
+                                </p>
+                                <strong>${formatDate(orderDate)}</strong>
+                            </div>
+
+                            <div class="order-info-box">
+                                <p>
+                                    <i class="bi bi-currency-rupee"></i>
+                                    Total Amount
+                                </p>
+                                <strong>${money(total)}</strong>
+                            </div>
+
+                            <div class="order-info-box">
+                                <p>
+                                    <i class="bi bi-wallet2"></i>
+                                    Payment
+                                </p>
+                                <strong>
+                                    ${escapeHTML(order.payment_status || "Pending")}
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="order-actions">
+
+                            <button
+                                class="btn btn-brand btn-sm"
+                                id="detailsBtn${index}"
+                                onclick="toggleDetails(${index})">
+
+                                <i class="bi bi-eye"></i>
+                                View Details
+
+                            </button>
+
+                            ${canCancel && Number.isInteger(orderId) && orderId > 0 ? `
+                                <button
+                                    class="btn btn-outline-danger btn-sm"
+                                    id="cancelBtn${orderId}"
+                                    onclick="cancelOrder(${orderId}, '${escapeHTML(orderNumber)}')">
+
+                                    <i class="bi bi-x-circle"></i>
+                                    Cancel Order
+
+                                </button>
+                            ` : ""}
+
+                        </div>
+
+
+                        <div id="orderDetails${index}" style="display:none;">
+                            ${orderDetailsHTML(order)}
+                        </div>
+
+                    </div>
+                `;
+
+            }).join("");
+
+        }
+
+
+        // FETCH CUSTOMER ORDERS
+
+        async function renderMyOrders() {
+
+            const container = document.getElementById("ordersContainer");
+
+            const message = document.getElementById("ordersMessage");
+
+            const refreshBtn = document.getElementById("refreshBtn");
+
+            const token = sessionStorage.getItem("tiffinHubToken");
+
+            message.textContent = "";
+
+            if (!token) {
+
+                container.innerHTML = `
+                    <div class="empty-orders">
+                        <i class="bi bi-person-lock"></i>
+                        <h5 class="mt-3">Login Required</h5>
+                        <p>Please login to view your orders.</p>
+                        <a href="login.html" class="btn btn-brand">
+                            Login Now
+                        </a>
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            refreshBtn.disabled = true;
+
+            refreshBtn.innerHTML = `
+                <span class="spinner-border spinner-border-sm"></span>
+                Loading...
+            `;
+
+            container.innerHTML = `
+                <div class="text-center py-4">
+                    <div class="spinner-border"></div>
+                    <p class="mt-2">Loading your orders...</p>
+                </div>
+            `;
+
+
+            try {
+
+                const response = await fetch(
+                    `${API_URL}/orders/my-orders`,
+                    {
+                        method: "GET",
+                        headers: {
+                            "Authorization": "Bearer " + token,
+                            "Content-Type": "application/json"
+                        }
+                    }
+                );
+
+                const result = await response.json();
+
+                if (response.status === 401 || response.status === 403) {
+                    throw new Error(
+                        result.message || "Session expired. Please login again."
+                    );
+                }
+
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.message || "Unable to fetch your orders."
+                    );
+                }
+
+                const responseData = result.data;
+
+                orders = Array.isArray(responseData)
+                    ? responseData
+                    : responseData?.orders || [];
+
+                renderOrders();
+
+            } catch (error) {
+
+                console.error("My Orders Error:", error);
+
+                container.innerHTML = `
+                    <div class="alert alert-danger mb-0">
+                        <strong>Unable to load orders.</strong>
+                        <p class="mb-0 mt-1">
+                            ${escapeHTML(error.message)}
+                        </p>
+                    </div>
+                `;
+
+            } finally {
+
+                refreshBtn.disabled = false;
+
+                refreshBtn.innerHTML = `
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Refresh
+                `;
+
+            }
+
+        }
+
+
+        // PAGE LOAD
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderMyOrders();
+        });
+
+    </script>
+
+</body>
+
+</html>

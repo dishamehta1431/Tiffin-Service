@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Subscriptions | TiffinHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+
+    <style>
+      .subscription-page {
+        background: #fffaf2;
+      }
+
+      .subscription-intro {
+        max-width: 650px;
+        margin: 0 auto 42px;
+        text-align: center;
+      }
+
+      .subscription-intro h2 {
+        font-family: "Poppins", sans-serif;
+        color: #4a2818;
+        font-weight: 700;
+        font-size: 28px;
+      }
+
+      .subscription-intro p {
+        color: #8a8178;
+        font-size: 14px;
+      }
+
+      .subscription-card {
+        height: 100%;
+        background: #fff;
+        border: 1px solid #f0e4d5;
+        border-radius: 20px;
+        padding: 34px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 28px rgba(74, 40, 24, 0.05);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .subscription-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(74, 40, 24, 0.1);
+      }
+
+      .subscription-card.featured {
+        border: 2px solid #f28c28;
+      }
+
+      .plan-icon {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff1df;
+        color: #e98523;
+        border-radius: 16px;
+        font-size: 26px;
+        margin-bottom: 22px;
+      }
+
+      .featured .plan-icon {
+        background: #f28c28;
+        color: #fff;
+      }
+
+      .plan-label {
+        display: inline-block;
+        background: #fff3e2;
+        color: #b86b1d;
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+      }
+
+      .featured-label {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #f28c28;
+        color: #fff;
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .subscription-card h3 {
+        font-family: "Poppins", sans-serif;
+        color: #4a2818;
+        font-weight: 700;
+        font-size: 24px;
+      }
+
+      .plan-description {
+        color: #8a8178;
+        font-size: 13px;
+        margin-bottom: 24px;
+      }
+
+      .plan-price {
+        color: #e98523;
+        font-family: "Poppins", sans-serif;
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 5px;
+      }
+
+      .plan-price small {
+        color: #999;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .plan-divider {
+        border-top: 1px solid #f0e8df;
+        margin: 24px 0;
+      }
+
+      .plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 28px;
+      }
+
+      .plan-features li {
+        color: #62564d;
+        font-size: 13px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .plan-features i {
+        color: #e98523;
+        font-size: 16px;
+      }
+
+      .plan-button {
+        width: 100%;
+        padding: 13px 15px;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+
+      .subscription-info {
+        background: #fff;
+        border: 1px solid #f0e4d5;
+        border-radius: 14px;
+        padding: 18px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        color: #806344;
+        font-size: 12px;
+      }
+
+      .subscription-info i {
+        color: #e98523;
+        font-size: 19px;
+      }
+
+      .subscription-message {
+        max-width: 800px;
+        margin: 28px auto 0;
+      }
+
+      .subscription-message .alert {
+        border-radius: 12px;
+      }
+
+      .modal-content {
+        border: none;
+        border-radius: 18px;
+        overflow: hidden;
+      }
+
+      .modal-header {
+        background: #4a2818;
+        color: #fff;
+        padding: 22px 24px;
+        border: none;
+      }
+
+      .modal-header .modal-title {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+      }
+
+      .modal-header .btn-close {
+        filter: invert(1);
+      }
+
+      .modal-body {
+        padding: 25px;
+      }
+
+      .modal-body .form-label {
+        color: #4a2818;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .modal-body .form-control,
+      .modal-body .form-select {
+        border-radius: 9px;
+        min-height: 46px;
+        font-size: 13px;
+      }
+
+      .modal-body .form-control:focus,
+      .modal-body .form-select:focus {
+        border-color: #f28c28;
+        box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.12);
+      }
+
+      @media (max-width: 767px) {
+        .subscription-intro h2 {
+          font-size: 23px;
+        }
+
+        .subscription-card {
+          padding: 27px 22px;
+        }
+
+        .subscription-card h3,
+        .plan-price {
+          text-align: center;
+        }
+
+        .plan-icon {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .plan-label {
+          display: block;
+          width: fit-content;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .plan-description {
+          text-align: center;
+        }
+
+        .featured-label {
+          top: 13px;
+          right: 13px;
+        }
+
+        .modal-body {
+          padding: 20px;
+        }
+      }
+    </style>
+      <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
+    <link rel="apple-touch-icon" href="../../images/favicon.png">
+</head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#siteNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="siteNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="menu.html">Menu</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="subscription.html"
+                >Subscriptions</a
+              >
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="my-orders.html">My Orders</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="cart.html">
+                Cart <span class="cart-badge" id="cartCount">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PAGE BANNER -->
+
+    <header class="page-banner">
+      <div class="container">
+        <span class="eyebrow">MEAL PLANS</span>
+
+        <h1>Make meals one less thing to worry about.</h1>
+
+        <p>Choose a weekly or monthly homemade tiffin plan.</p>
+      </div>
+    </header>
+
+    <!-- SUBSCRIPTION PLANS -->
+
+    <main class="section-space subscription-page">
+      <div class="container">
+        <div class="subscription-intro">
+          <span class="eyebrow">OUR SUBSCRIPTIONS</span>
+
+          <h2>Choose Your Perfect Meal Plan</h2>
+
+          <p>
+            Enjoy convenient homemade meals with a plan that fits your routine.
+          </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <!-- WEEKLY PLAN -->
+
+          <div class="col-md-6 col-lg-5">
+            <div class="subscription-card">
+              <div class="plan-icon">
+                <i class="bi bi-calendar-week"></i>
+              </div>
+
+              <span class="plan-label">FLEXIBLE START</span>
+
+              <h3>Weekly Plan</h3>
+
+              <p class="plan-description">7 days of planned homemade meals.</p>
+
+              <div class="plan-price">₹699 <small>/ 7 days</small></div>
+
+              <div class="plan-divider"></div>
+
+              <ul class="plan-features">
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  Daily meal selection
+                </li>
+
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  Convenient weekly plan
+                </li>
+
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  Homemade fresh meals
+                </li>
+              </ul>
+
+              <button
+                class="btn btn-brand plan-button"
+                onclick="requestPlan('Weekly Plan', 699, 'weekly')"
+              >
+                Choose Weekly Plan
+                <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- MONTHLY PLAN -->
+
+          <div class="col-md-6 col-lg-5">
+            <div class="subscription-card featured">
+              <span class="featured-label">
+                <i class="bi bi-star-fill me-1"></i>
+                POPULAR
+              </span>
+
+              <div class="plan-icon">
+                <i class="bi bi-calendar-month"></i>
+              </div>
+
+              <span class="plan-label">GREAT VALUE</span>
+
+              <h3>Monthly Plan</h3>
+
+              <p class="plan-description">30 days of planned homemade meals.</p>
+
+              <div class="plan-price">₹2,499 <small>/ 30 days</small></div>
+
+              <div class="plan-divider"></div>
+
+              <ul class="plan-features">
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  Planned monthly meals
+                </li>
+
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  Convenient monthly plan
+                </li>
+
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  Homemade fresh meals
+                </li>
+              </ul>
+
+              <button
+                class="btn btn-brand plan-button"
+                onclick="requestPlan('Monthly Plan', 2499, 'monthly')"
+              >
+                Choose Monthly Plan
+                <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUCCESS MESSAGE -->
+
+        <div id="subscriptionMessage" class="subscription-message"></div>
+      </div>
+    </main>
+
+    <!-- SUBSCRIPTION MODAL -->
+
+    <div class="modal fade" id="subscriptionModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="bi bi-basket2-fill me-2"></i>
+              Confirm Your Meal Plan
+            </h5>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <form id="subscriptionForm">
+              <div class="mb-3">
+                <label class="form-label">Selected Plan</label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="planName"
+                  readonly
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Plan Amount</label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="planPrice"
+                  readonly
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Meal Type</label>
+
+                <select class="form-select" id="mealType" required>
+                  <option value="">Select Meal Type</option>
+                  <option value="lunch">Lunch</option>
+                  <option value="dinner">Dinner</option>
+                  <option value="both">Both Lunch & Dinner</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Subscription Start Date</label>
+
+                <input
+                  type="date"
+                  class="form-control"
+                  id="startDate"
+                  required
+                />
+              </div>
+
+              <div id="formMessage" class="mb-3"></div>
+
+              <button
+                type="submit"
+                class="btn btn-brand w-100"
+                id="submitSubscription"
+              >
+                <i class="bi bi-check-circle me-1"></i>
+                Submit Subscription Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <a class="navbar-brand footer-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+
+            <p class="mt-2">Homemade Happiness, Delivered.</p>
+          </div>
+
+          <div class="col-md-6">
+            <p>
+              <i class="bi bi-telephone"></i>
+              +91 63524 88629
+            </p>
+
+            <p>
+              <i class="bi bi-envelope"></i>
+              khushi.bhargav1216@gmail.com
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">© 2026 TiffinHub. All Rights Reserved.</div>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+
+    <script>
+      const API_URL = "http://localhost:5000/api";
+
+      let selectedPlan = {
+        name: "",
+        price: 0,
+        type: "",
+      };
+
+      const subscriptionModal = new bootstrap.Modal(
+        document.getElementById("subscriptionModal"),
+      );
+
+      const subscriptionForm = document.getElementById("subscriptionForm");
+
+      const formMessage = document.getElementById("formMessage");
+
+      const subscriptionMessage = document.getElementById(
+        "subscriptionMessage",
+      );
+
+      const submitButton = document.getElementById("submitSubscription");
+
+      const startDateInput = document.getElementById("startDate");
+
+      // GET TODAY'S LOCAL DATE
+
+      function getLocalToday() {
+        const today = new Date();
+
+        return [
+          today.getFullYear(),
+          String(today.getMonth() + 1).padStart(2, "0"),
+          String(today.getDate()).padStart(2, "0"),
+        ].join("-");
+      }
+
+      const localToday = getLocalToday();
+
+      startDateInput.min = localToday;
+
+      // SELECT SUBSCRIPTION PLAN
+
+      function requestPlan(name, price, type) {
+        const token = sessionStorage.getItem("tiffinHubToken");
+
+        if (!token) {
+          sessionStorage.setItem("tiffinHubRedirect", "subscription.html");
+
+          alert("Please login before choosing a subscription plan.");
+
+          window.location.href = "login.html";
+
+          return;
+        }
+
+        selectedPlan = {
+          name: name,
+          price: price,
+          type: type,
+        };
+
+        subscriptionForm.reset();
+
+        document.getElementById("planName").value = name;
+
+        document.getElementById("planPrice").value = "₹" + price;
+
+        startDateInput.min = getLocalToday();
+
+        formMessage.innerHTML = "";
+
+        subscriptionMessage.innerHTML = "";
+
+        subscriptionModal.show();
+      }
+
+      // SUBMIT SUBSCRIPTION REQUEST
+
+      subscriptionForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const token = sessionStorage.getItem("tiffinHubToken");
+
+        if (!token) {
+          alert("Please login before submitting a subscription.");
+
+          window.location.href = "login.html";
+
+          return;
+        }
+
+        const mealType = document.getElementById("mealType").value;
+
+        const startDate = startDateInput.value;
+
+        if (!mealType || !startDate) {
+          formMessage.innerHTML = `
+                    <div class="alert alert-danger">
+                        Please fill all required fields.
+                    </div>
+                `;
+
+          return;
+        }
+
+        if (startDate < getLocalToday()) {
+          formMessage.innerHTML = `
+                    <div class="alert alert-danger">
+                        Please select today or a future date.
+                    </div>
+                `;
+
+          return;
+        }
+
+        // CALCULATE END DATE
+
+        const endDate = new Date(startDate + "T00:00:00");
+
+        const duration = selectedPlan.type === "weekly" ? 7 : 30;
+
+        endDate.setDate(endDate.getDate() + duration - 1);
+
+        const formattedEndDate = [
+          endDate.getFullYear(),
+          String(endDate.getMonth() + 1).padStart(2, "0"),
+          String(endDate.getDate()).padStart(2, "0"),
+        ].join("-");
+
+        // SUBSCRIPTION DATA
+
+        const subscriptionData = {
+          plan_name: selectedPlan.name,
+
+          plan_type: selectedPlan.type,
+
+          meal_type: mealType,
+
+          start_date: startDate,
+
+          end_date: formattedEndDate,
+
+          total_amount: selectedPlan.price,
+        };
+
+        submitButton.disabled = true;
+
+        submitButton.innerHTML = `
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                Submitting...
+            `;
+
+        formMessage.innerHTML = "";
+
+        try {
+          const response = await fetch(`${API_URL}/subscriptions`, {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+
+            body: JSON.stringify(subscriptionData),
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || result.success === false) {
+            throw new Error(result.message || "Subscription request failed.");
+          }
+
+          subscriptionModal.hide();
+
+          subscriptionMessage.innerHTML = `
+                    <div class="alert alert-success">
+                        <h5 class="alert-heading">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            Subscription Request Submitted!
+                        </h5>
+
+                        <p class="mb-0">
+                            ${selectedPlan.name} request submitted successfully.
+                            Amount: ₹${selectedPlan.price}
+                        </p>
+                    </div>
+                `;
+
+          subscriptionForm.reset();
+        } catch (error) {
+          formMessage.innerHTML = `
+                    <div class="alert alert-danger"></div>
+                `;
+
+          formMessage.querySelector(".alert").textContent = error.message;
+        } finally {
+          submitButton.disabled = false;
+
+          submitButton.innerHTML = `
+                    <i class="bi bi-check-circle me-1"></i>
+                    Submit Subscription Request
+                `;
+        }
+      });
+    </script>
+  </body>
+</html>

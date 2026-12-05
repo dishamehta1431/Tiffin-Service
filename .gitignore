@@ -1,0 +1,9 @@
+# Backend environment
+backend/.env
+backend/.env.*
+
+# Backend dependencies
+backend/node_modules/
+
+# Logs
+*.log
