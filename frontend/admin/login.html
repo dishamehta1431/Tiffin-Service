@@ -1,156 +1,142 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Admin Login | TiffinHub</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
-    <link rel="apple-touch-icon" href="../../images/favicon.png">
-</head>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="../../images/favicon.png"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.png" />
+  </head>
 
-<body class="login-page">
-
+  <body class="login-page">
     <div class="login-card">
+      <a class="navbar-brand" href="../index.html"
+        ><img
+          class="brand-logo"
+          src="../../images/tiffinhub-mark.png"
+          alt="TiffinHub logo"
+          width="44"
+          height="44"
+          loading="eager"
+        /><span class="brand-name">TiffinHub</span></a
+      >
 
-        <a class="navbar-brand" href="../index.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span></a>
+      <h2 class="mt-4">Admin Login</h2>
 
-        <h2 class="mt-4">Admin Login</h2>
+      <p class="muted">Login to your TiffinHub Admin Dashboard.</p>
 
-        <p class="muted">
-            Login to your TiffinHub Admin Dashboard.
-        </p>
+      <form id="adminLogin">
+        <label class="form-label">Email</label>
 
-        <form id="adminLogin">
+        <input
+          class="form-control mb-3"
+          id="adminEmail"
+          type="email"
+          required
+          placeholder="Enter admin email"
+        />
 
-            <label class="form-label">Email</label>
+        <label class="form-label">Password</label>
 
-            <input
-                class="form-control mb-3"
-                id="adminEmail"
-                type="email"
-                required
-                placeholder="Enter admin email"
-            >
+        <input
+          class="form-control mb-3"
+          id="adminPass"
+          type="password"
+          required
+          placeholder="Enter password"
+        />
 
-            <label class="form-label">Password</label>
+        <button type="submit" class="btn btn-brand w-100" id="loginBtn">
+          Login
+        </button>
+      </form>
 
-            <input
-                class="form-control mb-3"
-                id="adminPass"
-                type="password"
-                required
-                placeholder="Enter password"
-            >
+      <p id="loginMessage" class="small mt-3"></p>
 
-            <button type="submit" class="btn btn-brand w-100" id="loginBtn">
-                Login
-            </button>
-
-        </form>
-
-        <p id="loginMessage" class="small mt-3"></p>
-
-        <a href="../index.html">Back to website</a>
-
+      <a href="../index.html">Back to website</a>
     </div>
 
     <script>
+      const loginForm = document.getElementById("adminLogin");
+      const emailInput = document.getElementById("adminEmail");
+      const passwordInput = document.getElementById("adminPass");
+      const loginBtn = document.getElementById("loginBtn");
+      const loginMessage = document.getElementById("loginMessage");
 
-        const loginForm = document.getElementById("adminLogin");
-        const emailInput = document.getElementById("adminEmail");
-        const passwordInput = document.getElementById("adminPass");
-        const loginBtn = document.getElementById("loginBtn");
-        const loginMessage = document.getElementById("loginMessage");
+      // Admin Login
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-        // Admin Login
-        loginForm.addEventListener("submit", async (e) => {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
 
-            e.preventDefault();
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Logging in...";
+        loginMessage.textContent = "";
 
-            const email = emailInput.value.trim();
-            const password = passwordInput.value;
+        try {
+          const response = await fetch(
+            "https://tiffin-service-huxv.onrender.com/api/auth/login",
+            {
+              method: "POST",
 
-            loginBtn.disabled = true;
-            loginBtn.textContent = "Logging in...";
-            loginMessage.textContent = "";
+              headers: {
+                "Content-Type": "application/json",
+              },
 
-            try {
+              body: JSON.stringify({
+                email,
+                password,
+              }),
+            },
+          );
 
-                const response = await fetch(
-                    "https://tiffin-service-huxv.onrender.com/api",
-                    {
-                        method: "POST",
+          const result = await response.json();
 
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
+          if (!response.ok) {
+            throw new Error(result.message || "Login failed!");
+          }
 
-                        body: JSON.stringify({
-                            email,
-                            password
-                        })
-                    }
-                );
+          // Check Admin Role
+          if (result.user.role !== "admin") {
+            throw new Error("Access denied! Admin only.");
+          }
 
-                const result = await response.json();
+          // Save JWT Token
+          sessionStorage.setItem("tiffinHubToken", result.token);
 
-                if (!response.ok) {
-                    throw new Error(result.message || "Login failed!");
-                }
+          // Save Admin Login Status
+          sessionStorage.setItem("tiffinHubAdmin", "yes");
 
-                // Check Admin Role
-                if (result.user.role !== "admin") {
+          // Save Admin Information
+          sessionStorage.setItem("tiffinHubUser", JSON.stringify(result.user));
 
-                    throw new Error("Access denied! Admin only.");
+          loginMessage.style.color = "green";
+          loginMessage.textContent = "Login successful!";
 
-                }
-
-                // Save JWT Token
-                sessionStorage.setItem(
-                    "tiffinHubToken",
-                    result.token
-                );
-
-                // Save Admin Login Status
-                sessionStorage.setItem(
-                    "tiffinHubAdmin",
-                    "yes"
-                );
-
-                // Save Admin Information
-                sessionStorage.setItem(
-                    "tiffinHubUser",
-                    JSON.stringify(result.user)
-                );
-
-                loginMessage.style.color = "green";
-                loginMessage.textContent = "Login successful!";
-
-                // Redirect to Dashboard
-                window.location.href = "dashboard.html";
-
-            } catch (error) {
-
-                loginMessage.style.color = "red";
-                loginMessage.textContent = error.message;
-
-            } finally {
-
-                loginBtn.disabled = false;
-                loginBtn.textContent = "Login";
-
-            }
-
-        });
-
+          // Redirect to Dashboard
+          window.location.href = "dashboard.html";
+        } catch (error) {
+          loginMessage.style.color = "red";
+          loginMessage.textContent = error.message;
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Login";
+        }
+      });
     </script>
-
-</body>
+  </body>
 </html>
