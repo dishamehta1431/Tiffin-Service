@@ -1,127 +1,141 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
 
     <title>Special Requests | TiffinHub Admin</title>
 
     <script>
-        if (sessionStorage.getItem("tiffinHubAdmin") !== "yes") {
-            window.location.href = "login.html";
-        }
+      if (sessionStorage.getItem("tiffinHubAdmin") !== "yes") {
+        window.location.href = "login.html";
+      }
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
 
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
-    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
-    <link rel="apple-touch-icon" href="../../images/favicon.png">
-</head>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="../../images/favicon.png"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.png" />
+  </head>
 
-<body class="admin-body">
-
+  <body class="admin-body">
     <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid px-4">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand" href="dashboard.html"
+          ><img
+            class="brand-logo"
+            src="../../images/tiffinhub-mark.png"
+            alt="TiffinHub logo"
+            width="44"
+            height="44"
+            loading="eager"
+          /><span class="brand-name">TiffinHub</span> <small>ADMIN</small></a
+        >
 
-            <a class="navbar-brand" href="dashboard.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span> <small>ADMIN</small></a>
-
-            <a class="nav-link ms-auto" href="../index.html">
-                View Website
-                <i class="bi bi-box-arrow-up-right"></i>
-            </a>
-
-        </div>
+        <a class="nav-link ms-auto" href="../index.html">
+          View Website
+          <i class="bi bi-box-arrow-up-right"></i>
+        </a>
+      </div>
     </nav>
 
     <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a href="dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+        <a href="manage-food.html"
+          ><i class="bi bi-egg-fried"></i> Manage Food</a
+        >
+        <a href="manage-orders.html"><i class="bi bi-receipt"></i> Orders</a>
+        <a href="customers.html"><i class="bi bi-people"></i> Customers</a>
+        <a href="subscriptions.html"
+          ><i class="bi bi-calendar-week"></i> Subscriptions</a
+        >
+        <a href="special-orders.html"
+          ><i class="bi bi-stars"></i> Special Requests</a
+        >
+        <a href="revenue.html"><i class="bi bi-graph-up"></i> Revenue</a>
+        <a href="expenses.html"><i class="bi bi-wallet2"></i> Expenses</a>
+        <a href="delivery-areas.html"
+          ><i class="bi bi-geo-alt"></i> Delivery Areas</a
+        >
+        <a href="reviews.html"><i class="bi bi-star"></i> Reviews</a>
 
-        <aside class="admin-sidebar">
+        <a href="#" id="logoutBtn">
+          <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+      </aside>
 
-            <a href="dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
-            <a href="manage-food.html"><i class="bi bi-egg-fried"></i> Manage Food</a>
-            <a href="manage-orders.html"><i class="bi bi-receipt"></i> Orders</a>
-            <a href="customers.html"><i class="bi bi-people"></i> Customers</a>
-            <a href="subscriptions.html"><i class="bi bi-calendar-week"></i> Subscriptions</a>
-            <a href="special-orders.html"><i class="bi bi-stars"></i> Special Requests</a>
-            <a href="revenue.html"><i class="bi bi-graph-up"></i> Revenue</a>
-            <a href="expenses.html"><i class="bi bi-wallet2"></i> Expenses</a>
-            <a href="delivery-areas.html"><i class="bi bi-geo-alt"></i> Delivery Areas</a>
-            <a href="reviews.html"><i class="bi bi-star"></i> Reviews</a>
+      <main class="admin-content">
+        <div class="mb-4">
+          <span class="eyebrow">TIFFINHUB ADMIN</span>
+          <h1>Special Requests</h1>
+          <p>Manage custom food orders and customer requests.</p>
+        </div>
 
-            <a href="#" id="logoutBtn">
-                <i class="bi bi-box-arrow-right"></i> Logout
-            </a>
+        <div class="panel-card">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"
+          >
+            <h5 class="mb-0">Special Order Requests</h5>
 
-        </aside>
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn btn-outline-secondary btn-sm" id="refreshBtn">
+                <i class="bi bi-arrow-clockwise"></i> Refresh
+              </button>
 
-        <main class="admin-content">
+              <span class="badge text-bg-warning" id="totalRequests">
+                0 Requests
+              </span>
+            </div>
+          </div>
 
-            <div class="mb-4">
-                <span class="eyebrow">TIFFINHUB ADMIN</span>
-                <h1>Special Requests</h1>
-                <p>Manage custom food orders and customer requests.</p>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                id="searchRequest"
+                placeholder="Search customer name or meal..."
+              />
             </div>
 
-            <div class="panel-card">
-
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
-
-                    <h5 class="mb-0">Special Order Requests</h5>
-
-                    <div class="d-flex align-items-center gap-2">
-                        <button class="btn btn-outline-secondary btn-sm" id="refreshBtn">
-                            <i class="bi bi-arrow-clockwise"></i> Refresh
-                        </button>
-
-                        <span class="badge text-bg-warning" id="totalRequests">
-                            0 Requests
-                        </span>
-                    </div>
-
-                </div>
-
-                <div class="row g-3 mb-4">
-
-                    <div class="col-md-6">
-                        <input
-                            type="text"
-                            class="form-control"
-                            id="searchRequest"
-                            placeholder="Search customer name or meal..."
-                        >
-                    </div>
-
-                    <div class="col-md-6">
-                        <select class="form-select" id="statusFilter">
-
-                            <option value="All">All Status</option>
-                            <option value="pending">Pending</option>
-                            <option value="approved">Approved</option>
-                            <option value="preparing">Preparing</option>
-                            <option value="completed">Completed</option>
-                            <option value="rejected">Rejected</option>
-
-                        </select>
-                    </div>
-
-                </div>
-
-                <div id="specialList">
-                    <p class="text-center py-4">Loading special requests...</p>
-                </div>
-
+            <div class="col-md-6">
+              <select class="form-select" id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="preparing">Preparing</option>
+                <option value="completed">Completed</option>
+                <option value="rejected">Rejected</option>
+              </select>
             </div>
+          </div>
 
-        </main>
-
+          <div id="specialList">
+            <p class="text-center py-4">Loading special requests...</p>
+          </div>
+        </div>
+      </main>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
@@ -130,168 +144,155 @@
     <script src="../js/main.js"></script>
 
     <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const API_URL =
+          "https://tiffin-service-huxv.onrender.com/api/special-orders";
+        const specialList = document.getElementById("specialList");
+        const searchRequest = document.getElementById("searchRequest");
+        const statusFilter = document.getElementById("statusFilter");
+        const totalRequests = document.getElementById("totalRequests");
+        const refreshBtn = document.getElementById("refreshBtn");
 
-        document.addEventListener("DOMContentLoaded", () => {
+        let requests = [];
 
-            const API_URL = "http://localhost:5000/api/special-orders";
+        // Get Admin Token
+        function getToken() {
+          return sessionStorage.getItem("tiffinHubToken");
+        }
 
-            const specialList = document.getElementById("specialList");
-            const searchRequest = document.getElementById("searchRequest");
-            const statusFilter = document.getElementById("statusFilter");
-            const totalRequests = document.getElementById("totalRequests");
-            const refreshBtn = document.getElementById("refreshBtn");
+        // Safe HTML Display
+        function escapeHTML(value) {
+          return String(value ?? "").replace(
+            /[&<>"']/g,
+            (char) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;",
+              })[char],
+          );
+        }
 
-            let requests = [];
+        // Format Date
+        function formatDate(date) {
+          if (!date) return "Not available";
 
-            // Get Admin Token
-            function getToken() {
-                return sessionStorage.getItem("tiffinHubToken");
+          const formattedDate = new Date(date);
+
+          if (isNaN(formattedDate.getTime())) {
+            return "Not available";
+          }
+
+          return formattedDate.toLocaleDateString("en-IN");
+        }
+
+        // Status Badge
+        function getStatusClass(status) {
+          const classes = {
+            pending: "text-bg-warning",
+            approved: "text-bg-primary",
+            preparing: "text-bg-info",
+            completed: "text-bg-success",
+            rejected: "text-bg-danger",
+          };
+
+          return classes[status] || "text-bg-secondary";
+        }
+
+        // Fetch All Special Requests
+        async function fetchRequests() {
+          try {
+            const token = getToken();
+
+            if (!token) {
+              alert("Admin token not found! Please login again.");
+              window.location.href = "login.html";
+              return;
             }
 
-            // Safe HTML Display
-            function escapeHTML(value) {
-                return String(value ?? "").replace(/[&<>"']/g, char => ({
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#039;"
-                })[char]);
-            }
-
-            // Format Date
-            function formatDate(date) {
-                if (!date) return "Not available";
-
-                const formattedDate = new Date(date);
-
-                if (isNaN(formattedDate.getTime())) {
-                    return "Not available";
-                }
-
-                return formattedDate.toLocaleDateString("en-IN");
-            }
-
-            // Status Badge
-            function getStatusClass(status) {
-
-                const classes = {
-                    pending: "text-bg-warning",
-                    approved: "text-bg-primary",
-                    preparing: "text-bg-info",
-                    completed: "text-bg-success",
-                    rejected: "text-bg-danger"
-                };
-
-                return classes[status] || "text-bg-secondary";
-            }
-
-            // Fetch All Special Requests
-            async function fetchRequests() {
-
-                try {
-
-                    const token = getToken();
-
-                    if (!token) {
-                        alert("Admin token not found! Please login again.");
-                        window.location.href = "login.html";
-                        return;
-                    }
-
-                    specialList.innerHTML = `
+            specialList.innerHTML = `
                         <p class="text-center py-4">
                             Loading special requests...
                         </p>
                     `;
 
-                    const response = await fetch(`${API_URL}/all`, {
-                        method: "GET",
-                        headers: {
-                            "Authorization": `Bearer ${token}`
-                        }
-                    });
+            const response = await fetch(`${API_URL}/all`, {
+              method: "GET",
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+            });
 
-                    const result = await response.json();
+            const result = await response.json();
 
-                    if (!response.ok) {
+            if (!response.ok) {
+              if (response.status === 401 || response.status === 403) {
+                alert(result.message || "Session expired. Please login again.");
 
-                        if (response.status === 401 || response.status === 403) {
-                            alert(result.message || "Session expired. Please login again.");
+                sessionStorage.removeItem("tiffinHubAdmin");
+                sessionStorage.removeItem("tiffinHubToken");
+                sessionStorage.removeItem("tiffinHubUser");
 
-                            sessionStorage.removeItem("tiffinHubAdmin");
-                            sessionStorage.removeItem("tiffinHubToken");
-                            sessionStorage.removeItem("tiffinHubUser");
+                window.location.href = "login.html";
+                return;
+              }
 
-                            window.location.href = "login.html";
-                            return;
-                        }
+              throw new Error(result.message || "Failed to fetch requests!");
+            }
 
-                        throw new Error(result.message || "Failed to fetch requests!");
-                    }
+            requests = result.data || [];
 
-                    requests = result.data || [];
+            displayRequests();
+          } catch (error) {
+            console.error("Special Requests Error:", error);
 
-                    displayRequests();
-
-                } catch (error) {
-
-                    console.error("Special Requests Error:", error);
-
-                    specialList.innerHTML = `
+            specialList.innerHTML = `
                         <p class="text-center text-danger py-4">
                             ${escapeHTML(error.message)}
                         </p>
                     `;
+          }
+        }
 
-                }
+        // Display Requests
+        function displayRequests() {
+          const searchValue = searchRequest.value.toLowerCase().trim();
 
-            }
+          const selectedStatus = statusFilter.value;
 
-            // Display Requests
-            function displayRequests() {
+          const filteredRequests = requests.filter((request) => {
+            const name = String(request.customer_name || "").toLowerCase();
 
-                const searchValue = searchRequest.value.toLowerCase().trim();
+            const meal = String(request.meal_name || "").toLowerCase();
 
-                const selectedStatus = statusFilter.value;
+            const matchesSearch =
+              name.includes(searchValue) || meal.includes(searchValue);
 
-                const filteredRequests = requests.filter(request => {
+            const matchesStatus =
+              selectedStatus === "All" || request.status === selectedStatus;
 
-                    const name = String(request.customer_name || "").toLowerCase();
+            return matchesSearch && matchesStatus;
+          });
 
-                    const meal = String(request.meal_name || "").toLowerCase();
+          totalRequests.textContent = `${filteredRequests.length} Requests`;
 
-                    const matchesSearch =
-                        name.includes(searchValue) ||
-                        meal.includes(searchValue);
-
-                    const matchesStatus =
-                        selectedStatus === "All" ||
-                        request.status === selectedStatus;
-
-                    return matchesSearch && matchesStatus;
-
-                });
-
-                totalRequests.textContent = `${filteredRequests.length} Requests`;
-
-                if (filteredRequests.length === 0) {
-
-                    specialList.innerHTML = `
+          if (filteredRequests.length === 0) {
+            specialList.innerHTML = `
                         <p class="text-center py-4">
                             No special requests found.
                         </p>
                     `;
 
-                    return;
+            return;
+          }
 
-                }
+          specialList.innerHTML = filteredRequests
+            .map((request) => {
+              const status = String(request.status || "pending").toLowerCase();
 
-                specialList.innerHTML = filteredRequests.map(request => {
-
-                    const status = String(request.status || "pending").toLowerCase();
-
-                    return `
+              return `
 
                         <div class="admin-list-row d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
 
@@ -340,7 +341,15 @@
                                     style="width:145px;"
                                 >
 
-                                    ${["pending", "approved", "preparing", "completed", "rejected"].map(option => `
+                                    ${[
+                                      "pending",
+                                      "approved",
+                                      "preparing",
+                                      "completed",
+                                      "rejected",
+                                    ]
+                                      .map(
+                                        (option) => `
 
                                         <option
                                             value="${option}"
@@ -349,7 +358,9 @@
                                             ${option.charAt(0).toUpperCase() + option.slice(1)}
                                         </option>
 
-                                    `).join("")}
+                                    `,
+                                      )
+                                      .join("")}
 
                                 </select>
 
@@ -358,104 +369,88 @@
                         </div>
 
                     `;
+            })
+            .join("");
+        }
 
-                }).join("");
+        // Update Special Order Status
+        async function updateStatus(id, newStatus, selectElement) {
+          try {
+            selectElement.disabled = true;
 
-            }
+            const token = getToken();
 
-            // Update Special Order Status
-            async function updateStatus(id, newStatus, selectElement) {
+            const response = await fetch(`${API_URL}/${id}/status`, {
+              method: "PUT",
 
-                try {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
 
-                    selectElement.disabled = true;
-
-                    const token = getToken();
-
-                    const response = await fetch(`${API_URL}/${id}/status`, {
-
-                        method: "PUT",
-
-                        headers: {
-                            "Content-Type": "application/json",
-                            "Authorization": `Bearer ${token}`
-                        },
-
-                        body: JSON.stringify({
-                            status: newStatus
-                        })
-
-                    });
-
-                    const result = await response.json();
-
-                    if (!response.ok) {
-                        throw new Error(result.message || "Status update failed!");
-                    }
-
-                    alert("Special order status updated successfully!");
-
-                    await fetchRequests();
-
-                } catch (error) {
-
-                    console.error("Status Update Error:", error);
-
-                    alert(error.message);
-
-                    selectElement.value = selectElement.dataset.oldStatus;
-
-                    selectElement.disabled = false;
-
-                }
-
-            }
-
-            // Search
-            searchRequest.addEventListener("input", displayRequests);
-
-            // Filter
-            statusFilter.addEventListener("change", displayRequests);
-
-            // Status Update Event
-            specialList.addEventListener("change", event => {
-
-                if (event.target.classList.contains("status-select")) {
-
-                    const selectElement = event.target;
-
-                    const id = selectElement.dataset.id;
-
-                    const newStatus = selectElement.value;
-
-                    updateStatus(id, newStatus, selectElement);
-
-                }
-
+              body: JSON.stringify({
+                status: newStatus,
+              }),
             });
 
-            // Refresh
-            refreshBtn.addEventListener("click", fetchRequests);
+            const result = await response.json();
 
-            // Logout
-            document.getElementById("logoutBtn").addEventListener("click", event => {
+            if (!response.ok) {
+              throw new Error(result.message || "Status update failed!");
+            }
 
-                event.preventDefault();
+            alert("Special order status updated successfully!");
 
-                sessionStorage.removeItem("tiffinHubAdmin");
-                sessionStorage.removeItem("tiffinHubToken");
-                sessionStorage.removeItem("tiffinHubUser");
+            await fetchRequests();
+          } catch (error) {
+            console.error("Status Update Error:", error);
 
-                window.location.href = "login.html";
+            alert(error.message);
 
-            });
+            selectElement.value = selectElement.dataset.oldStatus;
 
-            // Initial Load
-            fetchRequests();
+            selectElement.disabled = false;
+          }
+        }
 
+        // Search
+        searchRequest.addEventListener("input", displayRequests);
+
+        // Filter
+        statusFilter.addEventListener("change", displayRequests);
+
+        // Status Update Event
+        specialList.addEventListener("change", (event) => {
+          if (event.target.classList.contains("status-select")) {
+            const selectElement = event.target;
+
+            const id = selectElement.dataset.id;
+
+            const newStatus = selectElement.value;
+
+            updateStatus(id, newStatus, selectElement);
+          }
         });
 
-    </script>
+        // Refresh
+        refreshBtn.addEventListener("click", fetchRequests);
 
-</body>
+        // Logout
+        document
+          .getElementById("logoutBtn")
+          .addEventListener("click", (event) => {
+            event.preventDefault();
+
+            sessionStorage.removeItem("tiffinHubAdmin");
+            sessionStorage.removeItem("tiffinHubToken");
+            sessionStorage.removeItem("tiffinHubUser");
+
+            window.location.href = "login.html";
+          });
+
+        // Initial Load
+        fetchRequests();
+      });
+    </script>
+  </body>
 </html>

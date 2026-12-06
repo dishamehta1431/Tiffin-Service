@@ -1,207 +1,201 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
 
     <title>Revenue | TiffinHub Admin</title>
 
     <script>
-        if (sessionStorage.getItem("tiffinHubAdmin") !== "yes") {
-            window.location.href = "login.html";
-        }
+      if (sessionStorage.getItem("tiffinHubAdmin") !== "yes") {
+        window.location.href = "login.html";
+      }
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
 
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
-    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
-    <link rel="apple-touch-icon" href="../../images/favicon.png">
-</head>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="../../images/favicon.png"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.png" />
+  </head>
 
-<body class="admin-body">
-
+  <body class="admin-body">
     <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand" href="dashboard.html"
+          ><img
+            class="brand-logo"
+            src="../../images/tiffinhub-mark.png"
+            alt="TiffinHub logo"
+            width="44"
+            height="44"
+            loading="eager"
+          /><span class="brand-name">TiffinHub</span> <small>ADMIN</small></a
+        >
 
-        <div class="container-fluid px-4">
-
-            <a class="navbar-brand" href="dashboard.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span> <small>ADMIN</small></a>
-
-            <a class="nav-link ms-auto" href="../index.html">
-                View Website
-                <i class="bi bi-box-arrow-up-right"></i>
-            </a>
-
-        </div>
-
+        <a class="nav-link ms-auto" href="../index.html">
+          View Website
+          <i class="bi bi-box-arrow-up-right"></i>
+        </a>
+      </div>
     </nav>
 
     <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a href="dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+        <a href="manage-food.html"
+          ><i class="bi bi-egg-fried"></i> Manage Food</a
+        >
+        <a href="manage-orders.html"><i class="bi bi-receipt"></i> Orders</a>
+        <a href="customers.html"><i class="bi bi-people"></i> Customers</a>
+        <a href="subscriptions.html"
+          ><i class="bi bi-calendar-week"></i> Subscriptions</a
+        >
+        <a href="special-orders.html"
+          ><i class="bi bi-stars"></i> Special Requests</a
+        >
+        <a href="revenue.html"><i class="bi bi-graph-up"></i> Revenue</a>
+        <a href="expenses.html"><i class="bi bi-wallet2"></i> Expenses</a>
+        <a href="delivery-areas.html"
+          ><i class="bi bi-geo-alt"></i> Delivery Areas</a
+        >
+        <a href="reviews.html"><i class="bi bi-star"></i> Reviews</a>
 
-        <aside class="admin-sidebar">
+        <a href="#" id="logoutBtn">
+          <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+      </aside>
 
-            <a href="dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
-            <a href="manage-food.html"><i class="bi bi-egg-fried"></i> Manage Food</a>
-            <a href="manage-orders.html"><i class="bi bi-receipt"></i> Orders</a>
-            <a href="customers.html"><i class="bi bi-people"></i> Customers</a>
-            <a href="subscriptions.html"><i class="bi bi-calendar-week"></i> Subscriptions</a>
-            <a href="special-orders.html"><i class="bi bi-stars"></i> Special Requests</a>
-            <a href="revenue.html"><i class="bi bi-graph-up"></i> Revenue</a>
-            <a href="expenses.html"><i class="bi bi-wallet2"></i> Expenses</a>
-            <a href="delivery-areas.html"><i class="bi bi-geo-alt"></i> Delivery Areas</a>
-            <a href="reviews.html"><i class="bi bi-star"></i> Reviews</a>
+      <main class="admin-content">
+        <div class="mb-4">
+          <span class="eyebrow">TIFFINHUB ADMIN</span>
 
-            <a href="#" id="logoutBtn">
-                <i class="bi bi-box-arrow-right"></i> Logout
-            </a>
+          <h1>Revenue Overview</h1>
 
-        </aside>
+          <p>Track your orders and business revenue.</p>
 
-        <main class="admin-content">
+          <button class="btn btn-outline-secondary btn-sm mt-2" id="refreshBtn">
+            <i class="bi bi-arrow-clockwise"></i> Refresh Revenue
+          </button>
+        </div>
 
-            <div class="mb-4">
+        <!-- Revenue Cards -->
 
-                <span class="eyebrow">TIFFINHUB ADMIN</span>
-
-                <h1>Revenue Overview</h1>
-
-                <p>Track your orders and business revenue.</p>
-
-                <button class="btn btn-outline-secondary btn-sm mt-2" id="refreshBtn">
-                    <i class="bi bi-arrow-clockwise"></i> Refresh Revenue
-                </button>
-
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="stat-card">
+              <span>Total Revenue (Successful Payments)</span>
+              <strong id="revenueTotal">₹0</strong>
             </div>
+          </div>
 
-            <!-- Revenue Cards -->
-
-            <div class="row g-3">
-
-                <div class="col-md-4">
-
-                    <div class="stat-card">
-                        <span>Total Revenue (Successful Payments)</span>
-                        <strong id="revenueTotal">₹0</strong>
-                    </div>
-
-                </div>
-
-                <div class="col-md-4">
-
-                    <div class="stat-card">
-                        <span>Total Orders</span>
-                        <strong id="revenueOrders">0</strong>
-                    </div>
-
-                </div>
-
-                <div class="col-md-4">
-
-                    <div class="stat-card">
-                        <span>Average Paid Order</span>
-                        <strong id="averageOrder">₹0</strong>
-                    </div>
-
-                </div>
-
-                <div class="col-md-4">
-
-                    <div class="stat-card">
-                        <span>Delivered Orders</span>
-                        <strong id="deliveredOrders">0</strong>
-                    </div>
-
-                </div>
-
-                <div class="col-md-4">
-
-                    <div class="stat-card">
-                        <span>Pending Orders</span>
-                        <strong id="pendingOrders">0</strong>
-                    </div>
-
-                </div>
-
+          <div class="col-md-4">
+            <div class="stat-card">
+              <span>Total Orders</span>
+              <strong id="revenueOrders">0</strong>
             </div>
+          </div>
 
-            <!-- Revenue Details -->
-
-            <div class="panel-card mt-4">
-
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
-
-                    <h4 class="mb-0">Revenue Details</h4>
-
-                    <select class="form-select" id="orderFilter" style="max-width:200px;">
-
-                        <option value="All">All Orders</option>
-                        <option value="placed">Placed</option>
-                        <option value="confirmed">Confirmed</option>
-                        <option value="preparing">Preparing</option>
-                        <option value="out_for_delivery">Out for Delivery</option>
-                        <option value="delivered">Delivered</option>
-                        <option value="cancelled">Cancelled</option>
-
-                    </select>
-
-                </div>
-
-                <div class="table-responsive">
-
-                    <table class="table">
-
-                        <thead>
-
-                            <tr>
-                                <th>Order ID</th>
-                                <th>Customer</th>
-                                <th>Date</th>
-                                <th>Amount</th>
-                                <th>Payment</th>
-                                <th>Status</th>
-                            </tr>
-
-                        </thead>
-
-                        <tbody id="revenueTable">
-
-                            <tr>
-                                <td colspan="6" class="text-center py-4">
-                                    Loading revenue data...
-                                </td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
+          <div class="col-md-4">
+            <div class="stat-card">
+              <span>Average Paid Order</span>
+              <strong id="averageOrder">₹0</strong>
             </div>
+          </div>
 
-            <!-- Revenue Note -->
-
-            <div class="panel-card mt-4">
-
-                <h4>Revenue Note</h4>
-
-                <p>
-                    Revenue is calculated from successful payments recorded
-                    in the TiffinHub database. Pending and failed payments
-                    are not included in total revenue.
-                </p>
-
+          <div class="col-md-4">
+            <div class="stat-card">
+              <span>Delivered Orders</span>
+              <strong id="deliveredOrders">0</strong>
             </div>
+          </div>
 
-        </main>
+          <div class="col-md-4">
+            <div class="stat-card">
+              <span>Pending Orders</span>
+              <strong id="pendingOrders">0</strong>
+            </div>
+          </div>
+        </div>
 
+        <!-- Revenue Details -->
+
+        <div class="panel-card mt-4">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"
+          >
+            <h4 class="mb-0">Revenue Details</h4>
+
+            <select
+              class="form-select"
+              id="orderFilter"
+              style="max-width: 200px"
+            >
+              <option value="All">All Orders</option>
+              <option value="placed">Placed</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="preparing">Preparing</option>
+              <option value="out_for_delivery">Out for Delivery</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="revenueTable">
+                <tr>
+                  <td colspan="6" class="text-center py-4">
+                    Loading revenue data...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Revenue Note -->
+
+        <div class="panel-card mt-4">
+          <h4>Revenue Note</h4>
+
+          <p>
+            Revenue is calculated from successful payments recorded in the
+            TiffinHub database. Pending and failed payments are not included in
+            total revenue.
+          </p>
+        </div>
+      </main>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
@@ -210,109 +204,99 @@
     <script src="../js/main.js"></script>
 
     <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const API_URL = "https://tiffin-service-huxv.onrender.com/api";
+        const revenueTotal = document.getElementById("revenueTotal");
+        const revenueOrders = document.getElementById("revenueOrders");
+        const averageOrder = document.getElementById("averageOrder");
+        const deliveredOrders = document.getElementById("deliveredOrders");
+        const pendingOrders = document.getElementById("pendingOrders");
+        const revenueTable = document.getElementById("revenueTable");
+        const orderFilter = document.getElementById("orderFilter");
+        const refreshBtn = document.getElementById("refreshBtn");
 
-        document.addEventListener("DOMContentLoaded", () => {
+        let orders = [];
+        let payments = [];
 
-            const API_URL = "http://localhost:5000/api";
+        // Get Admin Token
+        function getToken() {
+          return sessionStorage.getItem("tiffinHubToken");
+        }
 
-            const revenueTotal = document.getElementById("revenueTotal");
-            const revenueOrders = document.getElementById("revenueOrders");
-            const averageOrder = document.getElementById("averageOrder");
-            const deliveredOrders = document.getElementById("deliveredOrders");
-            const pendingOrders = document.getElementById("pendingOrders");
-            const revenueTable = document.getElementById("revenueTable");
-            const orderFilter = document.getElementById("orderFilter");
-            const refreshBtn = document.getElementById("refreshBtn");
+        // Safe HTML Display
+        function escapeHTML(value) {
+          return String(value ?? "").replace(
+            /[&<>"']/g,
+            (char) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;",
+              })[char],
+          );
+        }
 
-            let orders = [];
-            let payments = [];
+        // Format Currency
+        function formatCurrency(amount) {
+          return (
+            "₹" +
+            Number(amount || 0).toLocaleString("en-IN", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })
+          );
+        }
 
-            // Get Admin Token
-            function getToken() {
-                return sessionStorage.getItem("tiffinHubToken");
+        // Format Date
+        function formatDate(date) {
+          if (!date) return "N/A";
+
+          const formattedDate = new Date(date);
+
+          if (isNaN(formattedDate.getTime())) {
+            return "N/A";
+          }
+
+          return formattedDate.toLocaleDateString("en-IN");
+        }
+
+        // Fetch API Data
+        async function fetchAPI(url, token) {
+          const response = await fetch(url, {
+            method: "GET",
+
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.message || "Failed to fetch data!");
+          }
+
+          return result.data || [];
+        }
+
+        // Load Revenue Data
+        async function loadRevenue() {
+          try {
+            const token = getToken();
+
+            if (!token) {
+              alert("Admin token not found! Please login again.");
+
+              window.location.href = "login.html";
+
+              return;
             }
 
-            // Safe HTML Display
-            function escapeHTML(value) {
+            refreshBtn.disabled = true;
 
-                return String(value ?? "").replace(/[&<>"']/g, char => ({
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#039;"
-                })[char]);
-
-            }
-
-            // Format Currency
-            function formatCurrency(amount) {
-
-                return "₹" + Number(amount || 0).toLocaleString("en-IN", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                });
-
-            }
-
-            // Format Date
-            function formatDate(date) {
-
-                if (!date) return "N/A";
-
-                const formattedDate = new Date(date);
-
-                if (isNaN(formattedDate.getTime())) {
-                    return "N/A";
-                }
-
-                return formattedDate.toLocaleDateString("en-IN");
-
-            }
-
-            // Fetch API Data
-            async function fetchAPI(url, token) {
-
-                const response = await fetch(url, {
-
-                    method: "GET",
-
-                    headers: {
-                        "Authorization": `Bearer ${token}`
-                    }
-
-                });
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.message || "Failed to fetch data!");
-                }
-
-                return result.data || [];
-
-            }
-
-            // Load Revenue Data
-            async function loadRevenue() {
-
-                try {
-
-                    const token = getToken();
-
-                    if (!token) {
-
-                        alert("Admin token not found! Please login again.");
-
-                        window.location.href = "login.html";
-
-                        return;
-
-                    }
-
-                    refreshBtn.disabled = true;
-
-                    revenueTable.innerHTML = `
+            revenueTable.innerHTML = `
                         <tr>
                             <td colspan="6" class="text-center py-4">
                                 Loading revenue data...
@@ -320,28 +304,24 @@
                         </tr>
                     `;
 
-                    // Fetch Orders and Payments
-                    const [orderData, paymentData] = await Promise.all([
+            // Fetch Orders and Payments
+            const [orderData, paymentData] = await Promise.all([
+              fetchAPI(`${API_URL}/orders/all`, token),
 
-                        fetchAPI(`${API_URL}/orders/all`, token),
+              fetchAPI(`${API_URL}/payments/all`, token),
+            ]);
 
-                        fetchAPI(`${API_URL}/payments/all`, token)
+            orders = Array.isArray(orderData) ? orderData : [];
 
-                    ]);
+            payments = Array.isArray(paymentData) ? paymentData : [];
 
-                    orders = Array.isArray(orderData) ? orderData : [];
+            calculateRevenue();
 
-                    payments = Array.isArray(paymentData) ? paymentData : [];
+            displayRevenue();
+          } catch (error) {
+            console.error("Revenue Error:", error);
 
-                    calculateRevenue();
-
-                    displayRevenue();
-
-                } catch (error) {
-
-                    console.error("Revenue Error:", error);
-
-                    revenueTable.innerHTML = `
+            revenueTable.innerHTML = `
                         <tr>
                             <td colspan="6" class="text-center text-danger py-4">
                                 ${escapeHTML(error.message)}
@@ -349,171 +329,141 @@
                         </tr>
                     `;
 
-                    if (
-                        error.message.toLowerCase().includes("token") ||
-                        error.message.toLowerCase().includes("access denied")
-                    ) {
+            if (
+              error.message.toLowerCase().includes("token") ||
+              error.message.toLowerCase().includes("access denied")
+            ) {
+              sessionStorage.removeItem("tiffinHubAdmin");
+              sessionStorage.removeItem("tiffinHubToken");
+              sessionStorage.removeItem("tiffinHubUser");
 
-                        sessionStorage.removeItem("tiffinHubAdmin");
-                        sessionStorage.removeItem("tiffinHubToken");
-                        sessionStorage.removeItem("tiffinHubUser");
-
-                        window.location.href = "login.html";
-
-                    }
-
-                } finally {
-
-                    refreshBtn.disabled = false;
-
-                }
-
+              window.location.href = "login.html";
             }
+          } finally {
+            refreshBtn.disabled = false;
+          }
+        }
 
-            // Calculate Revenue
-            function calculateRevenue() {
+        // Calculate Revenue
+        function calculateRevenue() {
+          const successfulPayments = payments.filter((payment) => {
+            return (
+              String(payment.payment_status || "").toLowerCase() === "success"
+            );
+          });
 
-                const successfulPayments = payments.filter(payment => {
+          const totalRevenue = successfulPayments.reduce((sum, payment) => {
+            return sum + Number(payment.amount || 0);
+          }, 0);
 
-                    return String(payment.payment_status || "").toLowerCase() === "success";
+          const totalOrders = orders.length;
 
-                });
+          const paidOrders = new Set(
+            successfulPayments
+              .filter((payment) => payment.order_id !== null)
+              .map((payment) => Number(payment.order_id)),
+          );
 
-                const totalRevenue = successfulPayments.reduce((sum, payment) => {
+          const average = paidOrders.size ? totalRevenue / paidOrders.size : 0;
 
-                    return sum + Number(payment.amount || 0);
+          const delivered = orders.filter((order) => {
+            return (
+              String(order.order_status || "").toLowerCase() === "delivered"
+            );
+          }).length;
 
-                }, 0);
+          const pending = orders.filter((order) => {
+            return String(order.order_status || "").toLowerCase() === "placed";
+          }).length;
 
-                const totalOrders = orders.length;
+          revenueTotal.textContent = formatCurrency(totalRevenue);
 
-                const paidOrders = new Set(
-                    successfulPayments
-                        .filter(payment => payment.order_id !== null)
-                        .map(payment => Number(payment.order_id))
-                );
+          revenueOrders.textContent = totalOrders;
 
-                const average = paidOrders.size
-                    ? totalRevenue / paidOrders.size
-                    : 0;
+          averageOrder.textContent = formatCurrency(average);
 
-                const delivered = orders.filter(order => {
+          deliveredOrders.textContent = delivered;
 
-                    return String(order.order_status || "").toLowerCase() === "delivered";
+          pendingOrders.textContent = pending;
+        }
 
-                }).length;
+        // Get Payment Status for Order
+        function getOrderPaymentStatus(orderId) {
+          const orderPayments = payments.filter((payment) => {
+            return Number(payment.order_id) === Number(orderId);
+          });
 
-                const pending = orders.filter(order => {
+          const successfulPayment = orderPayments.find((payment) => {
+            return (
+              String(payment.payment_status || "").toLowerCase() === "success"
+            );
+          });
 
-                    return String(order.order_status || "").toLowerCase() === "placed";
+          if (successfulPayment) {
+            return "Paid";
+          }
 
-                }).length;
+          const pendingPayment = orderPayments.find((payment) => {
+            return (
+              String(payment.payment_status || "").toLowerCase() === "pending"
+            );
+          });
 
-                revenueTotal.textContent = formatCurrency(totalRevenue);
+          if (pendingPayment) {
+            return "Pending";
+          }
 
-                revenueOrders.textContent = totalOrders;
+          const failedPayment = orderPayments.find((payment) => {
+            return (
+              String(payment.payment_status || "").toLowerCase() === "failed"
+            );
+          });
 
-                averageOrder.textContent = formatCurrency(average);
+          if (failedPayment) {
+            return "Failed";
+          }
 
-                deliveredOrders.textContent = delivered;
+          return "Unpaid";
+        }
 
-                pendingOrders.textContent = pending;
+        // Get Payment Amount
+        function getPaidAmount(order) {
+          const successfulPayment = payments.find((payment) => {
+            return (
+              Number(payment.order_id) === Number(order.id) &&
+              String(payment.payment_status || "").toLowerCase() === "success"
+            );
+          });
 
-            }
+          return successfulPayment ? Number(successfulPayment.amount || 0) : 0;
+        }
 
-            // Get Payment Status for Order
-            function getOrderPaymentStatus(orderId) {
+        // Status Badge
+        function getStatusClass(status) {
+          const classes = {
+            placed: "text-bg-warning",
+            confirmed: "text-bg-primary",
+            preparing: "text-bg-info",
+            out_for_delivery: "text-bg-primary",
+            delivered: "text-bg-success",
+            cancelled: "text-bg-danger",
+          };
 
-                const orderPayments = payments.filter(payment => {
+          return classes[status] || "text-bg-secondary";
+        }
 
-                    return Number(payment.order_id) === Number(orderId);
+        // Display Revenue Details
+        function displayRevenue() {
+          const selectedStatus = orderFilter.value;
 
-                });
+          const filteredOrders = orders.filter((order) => {
+            const status = String(order.order_status || "").toLowerCase();
 
-                const successfulPayment = orderPayments.find(payment => {
+            return selectedStatus === "All" || status === selectedStatus;
+          });
 
-                    return String(payment.payment_status || "").toLowerCase() === "success";
-
-                });
-
-                if (successfulPayment) {
-                    return "Paid";
-                }
-
-                const pendingPayment = orderPayments.find(payment => {
-
-                    return String(payment.payment_status || "").toLowerCase() === "pending";
-
-                });
-
-                if (pendingPayment) {
-                    return "Pending";
-                }
-
-                const failedPayment = orderPayments.find(payment => {
-
-                    return String(payment.payment_status || "").toLowerCase() === "failed";
-
-                });
-
-                if (failedPayment) {
-                    return "Failed";
-                }
-
-                return "Unpaid";
-
-            }
-
-            // Get Payment Amount
-            function getPaidAmount(order) {
-
-                const successfulPayment = payments.find(payment => {
-
-                    return (
-                        Number(payment.order_id) === Number(order.id) &&
-                        String(payment.payment_status || "").toLowerCase() === "success"
-                    );
-
-                });
-
-                return successfulPayment
-                    ? Number(successfulPayment.amount || 0)
-                    : 0;
-
-            }
-
-            // Status Badge
-            function getStatusClass(status) {
-
-                const classes = {
-                    placed: "text-bg-warning",
-                    confirmed: "text-bg-primary",
-                    preparing: "text-bg-info",
-                    out_for_delivery: "text-bg-primary",
-                    delivered: "text-bg-success",
-                    cancelled: "text-bg-danger"
-                };
-
-                return classes[status] || "text-bg-secondary";
-
-            }
-
-            // Display Revenue Details
-            function displayRevenue() {
-
-                const selectedStatus = orderFilter.value;
-
-                const filteredOrders = orders.filter(order => {
-
-                    const status = String(order.order_status || "").toLowerCase();
-
-                    return selectedStatus === "All" || status === selectedStatus;
-
-                });
-
-                if (filteredOrders.length === 0) {
-
-                    revenueTable.innerHTML = `
+          if (filteredOrders.length === 0) {
+            revenueTable.innerHTML = `
                         <tr>
                             <td colspan="6" class="text-center py-4">
                                 No orders found.
@@ -521,25 +471,26 @@
                         </tr>
                     `;
 
-                    return;
+            return;
+          }
 
-                }
+          revenueTable.innerHTML = filteredOrders
+            .map((order) => {
+              const orderId = order.id || "N/A";
 
-                revenueTable.innerHTML = filteredOrders.map(order => {
+              const customer = order.customer_name || "Unknown";
 
-                    const orderId = order.id || "N/A";
+              const date = formatDate(order.created_at);
 
-                    const customer = order.customer_name || "Unknown";
+              const status = String(
+                order.order_status || "placed",
+              ).toLowerCase();
 
-                    const date = formatDate(order.created_at);
+              const paymentStatus = getOrderPaymentStatus(order.id);
 
-                    const status = String(order.order_status || "placed").toLowerCase();
+              const amount = getPaidAmount(order);
 
-                    const paymentStatus = getOrderPaymentStatus(order.id);
-
-                    const amount = getPaidAmount(order);
-
-                    return `
+              return `
 
                         <tr>
 
@@ -566,36 +517,32 @@
                         </tr>
 
                     `;
+            })
+            .join("");
+        }
 
-                }).join("");
+        // Status Filter
+        orderFilter.addEventListener("change", displayRevenue);
 
-            }
+        // Refresh
+        refreshBtn.addEventListener("click", loadRevenue);
 
-            // Status Filter
-            orderFilter.addEventListener("change", displayRevenue);
+        // Logout
+        document
+          .getElementById("logoutBtn")
+          .addEventListener("click", (event) => {
+            event.preventDefault();
 
-            // Refresh
-            refreshBtn.addEventListener("click", loadRevenue);
+            sessionStorage.removeItem("tiffinHubAdmin");
+            sessionStorage.removeItem("tiffinHubToken");
+            sessionStorage.removeItem("tiffinHubUser");
 
-            // Logout
-            document.getElementById("logoutBtn").addEventListener("click", event => {
+            window.location.href = "login.html";
+          });
 
-                event.preventDefault();
-
-                sessionStorage.removeItem("tiffinHubAdmin");
-                sessionStorage.removeItem("tiffinHubToken");
-                sessionStorage.removeItem("tiffinHubUser");
-
-                window.location.href = "login.html";
-
-            });
-
-            // Initial Load
-            loadRevenue();
-
-        });
-
+        // Initial Load
+        loadRevenue();
+      });
     </script>
-
-</body>
+  </body>
 </html>

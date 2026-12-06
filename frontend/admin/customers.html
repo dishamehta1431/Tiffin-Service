@@ -1,216 +1,245 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Customers | TiffinHub Admin</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Customers | TiffinHub Admin</title>
 
-<script>
-if (sessionStorage.getItem("tiffinHubAdmin") !== "yes") {
-    window.location.href = "login.html";
-}
-</script>
+    <script>
+      if (sessionStorage.getItem("tiffinHubAdmin") !== "yes") {
+        window.location.href = "login.html";
+      }
+    </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/responsive.css">
-    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
-    <link rel="apple-touch-icon" href="../../images/favicon.png">
-</head>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="../../images/favicon.png"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.png" />
+  </head>
 
-<body class="admin-body">
-
-<nav class="navbar navbar-expand-lg">
-    <div class="container-fluid px-4">
-        <a class="navbar-brand" href="dashboard.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span> <small>ADMIN</small></a>
+  <body class="admin-body">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand" href="dashboard.html"
+          ><img
+            class="brand-logo"
+            src="../../images/tiffinhub-mark.png"
+            alt="TiffinHub logo"
+            width="44"
+            height="44"
+            loading="eager"
+          /><span class="brand-name">TiffinHub</span> <small>ADMIN</small></a
+        >
 
         <a class="nav-link ms-auto" href="../index.html">
-            View Website <i class="bi bi-box-arrow-up-right"></i>
+          View Website <i class="bi bi-box-arrow-up-right"></i>
         </a>
-    </div>
-</nav>
+      </div>
+    </nav>
 
-<div class="admin-layout">
-
-    <aside class="admin-sidebar">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
         <a href="dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
-        <a href="manage-food.html"><i class="bi bi-egg-fried"></i> Manage Food</a>
+        <a href="manage-food.html"
+          ><i class="bi bi-egg-fried"></i> Manage Food</a
+        >
         <a href="manage-orders.html"><i class="bi bi-receipt"></i> Orders</a>
         <a href="customers.html"><i class="bi bi-people"></i> Customers</a>
-        <a href="subscriptions.html"><i class="bi bi-calendar-week"></i> Subscriptions</a>
-        <a href="special-orders.html"><i class="bi bi-stars"></i> Special Requests</a>
+        <a href="subscriptions.html"
+          ><i class="bi bi-calendar-week"></i> Subscriptions</a
+        >
+        <a href="special-orders.html"
+          ><i class="bi bi-stars"></i> Special Requests</a
+        >
         <a href="revenue.html"><i class="bi bi-graph-up"></i> Revenue</a>
         <a href="expenses.html"><i class="bi bi-wallet2"></i> Expenses</a>
-        <a href="delivery-areas.html"><i class="bi bi-geo-alt"></i> Delivery Areas</a>
+        <a href="delivery-areas.html"
+          ><i class="bi bi-geo-alt"></i> Delivery Areas</a
+        >
         <a href="reviews.html"><i class="bi bi-star"></i> Reviews</a>
         <a href="#" id="logoutBtn">
-            <i class="bi bi-box-arrow-right"></i> Logout
+          <i class="bi bi-box-arrow-right"></i> Logout
         </a>
-    </aside>
+      </aside>
 
-    <main class="admin-content">
-
+      <main class="admin-content">
         <div class="mb-4">
-            <span class="eyebrow">TIFFINHUB ADMIN</span>
-            <h1>Customers</h1>
-            <p>Manage your registered customers and their orders.</p>
+          <span class="eyebrow">TIFFINHUB ADMIN</span>
+          <h1>Customers</h1>
+          <p>Manage your registered customers and their orders.</p>
         </div>
 
         <div class="panel-card">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"
+          >
+            <h5 class="mb-0">Customer List</h5>
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
-                <h5 class="mb-0">Customer List</h5>
+            <span class="badge text-bg-warning" id="customerCount">
+              0 Customers
+            </span>
+          </div>
 
-                <span class="badge text-bg-warning" id="customerCount">
-                    0 Customers
-                </span>
-            </div>
+          <div class="mb-3">
+            <input
+              type="text"
+              class="form-control"
+              id="customerSearch"
+              placeholder="Search by name, email, phone or address..."
+            />
+          </div>
 
-            <div class="mb-3">
-                <input
-                    type="text"
-                    class="form-control"
-                    id="customerSearch"
-                    placeholder="Search by name, email, phone or address..."
-                >
-            </div>
+          <div id="loadingMessage" class="text-center py-3">
+            Loading customers...
+          </div>
 
-            <div id="loadingMessage" class="text-center py-3">
-                Loading customers...
-            </div>
+          <div id="errorMessage" class="alert alert-danger d-none"></div>
 
-            <div id="errorMessage" class="alert alert-danger d-none"></div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Address</th>
+                  <th>Orders</th>
+                </tr>
+              </thead>
 
-            <div class="table-responsive">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>Address</th>
-                            <th>Orders</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="customersTable"></tbody>
-                </table>
-            </div>
-
+              <tbody id="customersTable"></tbody>
+            </table>
+          </div>
         </div>
+      </main>
+    </div>
 
-    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
 
-</div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const customersTable = document.getElementById("customersTable");
+        const customerSearch = document.getElementById("customerSearch");
+        const customerCount = document.getElementById("customerCount");
+        const loadingMessage = document.getElementById("loadingMessage");
+        const errorMessage = document.getElementById("errorMessage");
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../js/data.js"></script>
-<script src="../js/main.js"></script>
+        let customers = [];
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
+        const token = sessionStorage.getItem("tiffinHubToken");
 
-    const customersTable = document.getElementById("customersTable");
-    const customerSearch = document.getElementById("customerSearch");
-    const customerCount = document.getElementById("customerCount");
-    const loadingMessage = document.getElementById("loadingMessage");
-    const errorMessage = document.getElementById("errorMessage");
-
-    let customers = [];
-
-    const token = sessionStorage.getItem("tiffinHubToken");
-
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[char]);
-    }
-
-    async function loadCustomers() {
-
-        if (!token) {
-            loadingMessage.classList.add("d-none");
-            errorMessage.textContent = "Admin token not found. Please login again.";
-            errorMessage.classList.remove("d-none");
-            return;
+        function escapeHTML(value) {
+          return String(value ?? "").replace(
+            /[&<>"']/g,
+            (char) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;",
+              })[char],
+          );
         }
 
-        try {
+        async function loadCustomers() {
+          if (!token) {
+            loadingMessage.classList.add("d-none");
+            errorMessage.textContent =
+              "Admin token not found. Please login again.";
+            errorMessage.classList.remove("d-none");
+            return;
+          }
 
+          try {
             loadingMessage.classList.remove("d-none");
             errorMessage.classList.add("d-none");
 
-            const response = await fetch("http://localhost:5000/api/users/", {
+            const response = await fetch(
+              "https://tiffin-service-huxv.onrender.com/api/users/",
+              {
                 method: "GET",
                 headers: {
-                    "Authorization": `Bearer ${token}`
-                }
-            });
+                  Authorization: `Bearer ${token}`,
+                },
+              },
+            );
 
             const result = await response.json();
 
             if (!response.ok || !result.success) {
-                throw new Error(result.message || "Failed to load customers.");
+              throw new Error(result.message || "Failed to load customers.");
             }
 
-            customers = (result.data || [])
-                .filter(user => user.role === "customer");
+            customers = (result.data || []).filter(
+              (user) => user.role === "customer",
+            );
 
-            const orderResponse = await fetch("http://localhost:5000/api/orders/all", {
+            const orderResponse = await fetch(
+              "https://tiffin-service-huxv.onrender.com/api/orders/all",
+              {
                 method: "GET",
                 headers: {
-                    "Authorization": `Bearer ${token}`
-                }
-            });
+                  Authorization: `Bearer ${token}`,
+                },
+              },
+            );
 
             const orderResult = await orderResponse.json();
 
             if (!orderResponse.ok || !orderResult.success) {
-                throw new Error(orderResult.message || "Failed to load customer orders.");
+              throw new Error(
+                orderResult.message || "Failed to load customer orders.",
+              );
             }
 
             const orders = orderResult.data || [];
 
-            customers = customers.map(customer => {
+            customers = customers.map((customer) => {
+              const customerOrders = orders.filter(
+                (order) => Number(order.user_id) === Number(customer.id),
+              );
 
-                const customerOrders = orders.filter(order =>
-                    Number(order.user_id) === Number(customer.id)
-                );
-
-                return {
-                    ...customer,
-                    totalOrders: customerOrders.length
-                };
-
+              return {
+                ...customer,
+                totalOrders: customerOrders.length,
+              };
             });
 
             loadingMessage.classList.add("d-none");
 
             displayCustomers(customers);
-
-        } catch (error) {
-
+          } catch (error) {
             loadingMessage.classList.add("d-none");
 
             errorMessage.textContent = error.message;
             errorMessage.classList.remove("d-none");
-
+          }
         }
-    }
 
-    function displayCustomers(list) {
+        function displayCustomers(list) {
+          customerCount.textContent = `${list.length} Customers`;
 
-        customerCount.textContent = `${list.length} Customers`;
-
-        if (list.length === 0) {
-
+          if (list.length === 0) {
             customersTable.innerHTML = `
                 <tr>
                     <td colspan="5" class="text-center py-4">
@@ -220,9 +249,11 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
 
             return;
-        }
+          }
 
-        customersTable.innerHTML = list.map(customer => `
+          customersTable.innerHTML = list
+            .map(
+              (customer) => `
 
             <tr>
                 <td>${escapeHTML(customer.full_name)}</td>
@@ -236,42 +267,48 @@ document.addEventListener("DOMContentLoaded", () => {
                 </td>
             </tr>
 
-        `).join("");
-    }
+        `,
+            )
+            .join("");
+        }
 
-    customerSearch.addEventListener("input", () => {
+        customerSearch.addEventListener("input", () => {
+          const searchValue = customerSearch.value.toLowerCase().trim();
 
-        const searchValue = customerSearch.value.toLowerCase().trim();
-
-        const filteredCustomers = customers.filter(customer => {
-
+          const filteredCustomers = customers.filter((customer) => {
             return (
-                String(customer.full_name || "").toLowerCase().includes(searchValue) ||
-                String(customer.email || "").toLowerCase().includes(searchValue) ||
-                String(customer.phone || "").toLowerCase().includes(searchValue) ||
-                String(customer.address || "").toLowerCase().includes(searchValue)
+              String(customer.full_name || "")
+                .toLowerCase()
+                .includes(searchValue) ||
+              String(customer.email || "")
+                .toLowerCase()
+                .includes(searchValue) ||
+              String(customer.phone || "")
+                .toLowerCase()
+                .includes(searchValue) ||
+              String(customer.address || "")
+                .toLowerCase()
+                .includes(searchValue)
             );
+          });
 
+          displayCustomers(filteredCustomers);
         });
 
-        displayCustomers(filteredCustomers);
-    });
+        document
+          .getElementById("logoutBtn")
+          .addEventListener("click", (event) => {
+            event.preventDefault();
 
-    document.getElementById("logoutBtn").addEventListener("click", event => {
+            sessionStorage.removeItem("tiffinHubAdmin");
+            sessionStorage.removeItem("tiffinHubToken");
+            sessionStorage.removeItem("tiffinHubUser");
 
-        event.preventDefault();
+            window.location.href = "login.html";
+          });
 
-        sessionStorage.removeItem("tiffinHubAdmin");
-        sessionStorage.removeItem("tiffinHubToken");
-        sessionStorage.removeItem("tiffinHubUser");
-
-        window.location.href = "login.html";
-    });
-
-    loadCustomers();
-
-});
-</script>
-
-</body>
+        loadCustomers();
+      });
+    </script>
+  </body>
 </html>

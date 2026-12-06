@@ -1,271 +1,253 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Subscriptions | TiffinHub Admin</title>
 
-<title>Subscriptions | TiffinHub Admin</title>
+    <script>
+      if (sessionStorage.getItem("tiffinHubAdmin") !== "yes") {
+        window.location.href = "login.html";
+      }
+    </script>
 
-<script>
-if (sessionStorage.getItem("tiffinHubAdmin") !== "yes") {
-    window.location.href = "login.html";
-}
-</script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
 
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/responsive.css">
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="../../images/favicon.png"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.png" />
+  </head>
 
-    <link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
-    <link rel="apple-touch-icon" href="../../images/favicon.png">
-</head>
-
-<body class="admin-body">
-
-<nav class="navbar navbar-expand-lg">
-
-    <div class="container-fluid px-4">
-
-        <a class="navbar-brand" href="dashboard.html"><img class="brand-logo" src="../../images/tiffinhub-mark.png" alt="TiffinHub logo" width="44" height="44" loading="eager"><span class="brand-name">TiffinHub</span> <small>ADMIN</small></a>
+  <body class="admin-body">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand" href="dashboard.html"
+          ><img
+            class="brand-logo"
+            src="../../images/tiffinhub-mark.png"
+            alt="TiffinHub logo"
+            width="44"
+            height="44"
+            loading="eager"
+          /><span class="brand-name">TiffinHub</span> <small>ADMIN</small></a
+        >
 
         <a class="nav-link ms-auto" href="../index.html">
-            View Website
-            <i class="bi bi-box-arrow-up-right"></i>
+          View Website
+          <i class="bi bi-box-arrow-up-right"></i>
         </a>
+      </div>
+    </nav>
 
-    </div>
-
-</nav>
-
-<div class="admin-layout">
-
-    <aside class="admin-sidebar">
-
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
         <a href="dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
 
-        <a href="manage-food.html"><i class="bi bi-egg-fried"></i> Manage Food</a>
+        <a href="manage-food.html"
+          ><i class="bi bi-egg-fried"></i> Manage Food</a
+        >
 
         <a href="manage-orders.html"><i class="bi bi-receipt"></i> Orders</a>
 
         <a href="customers.html"><i class="bi bi-people"></i> Customers</a>
 
-        <a href="subscriptions.html"><i class="bi bi-calendar-week"></i> Subscriptions</a>
+        <a href="subscriptions.html"
+          ><i class="bi bi-calendar-week"></i> Subscriptions</a
+        >
 
-        <a href="special-orders.html"><i class="bi bi-stars"></i> Special Requests</a>
+        <a href="special-orders.html"
+          ><i class="bi bi-stars"></i> Special Requests</a
+        >
 
         <a href="revenue.html"><i class="bi bi-graph-up"></i> Revenue</a>
 
         <a href="expenses.html"><i class="bi bi-wallet2"></i> Expenses</a>
 
-        <a href="delivery-areas.html"><i class="bi bi-geo-alt"></i> Delivery Areas</a>
+        <a href="delivery-areas.html"
+          ><i class="bi bi-geo-alt"></i> Delivery Areas</a
+        >
 
         <a href="reviews.html"><i class="bi bi-star"></i> Reviews</a>
 
         <a href="#" id="logoutBtn">
-            <i class="bi bi-box-arrow-right"></i> Logout
+          <i class="bi bi-box-arrow-right"></i> Logout
         </a>
+      </aside>
 
-    </aside>
-
-    <main class="admin-content">
-
+      <main class="admin-content">
         <div class="mb-4">
+          <span class="eyebrow">TIFFINHUB ADMIN</span>
 
-            <span class="eyebrow">TIFFINHUB ADMIN</span>
+          <h1>Subscriptions</h1>
 
-            <h1>Subscriptions</h1>
-
-            <p>Manage customer weekly and monthly subscription requests.</p>
-
+          <p>Manage customer weekly and monthly subscription requests.</p>
         </div>
 
         <div class="panel-card">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"
+          >
+            <h5 class="mb-0">Subscription Requests</h5>
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge text-bg-warning" id="totalSubscriptions">
+                0 Subscriptions
+              </span>
 
-                <h5 class="mb-0">Subscription Requests</h5>
+              <button class="btn btn-brand btn-sm" id="refreshBtn">
+                <i class="bi bi-arrow-clockwise"></i> Refresh
+              </button>
+            </div>
+          </div>
 
-                <div class="d-flex align-items-center gap-2">
-
-                    <span class="badge text-bg-warning" id="totalSubscriptions">
-                        0 Subscriptions
-                    </span>
-
-                    <button class="btn btn-brand btn-sm" id="refreshBtn">
-                        <i class="bi bi-arrow-clockwise"></i> Refresh
-                    </button>
-
-                </div>
-
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                id="searchSubscription"
+                placeholder="Search customer name..."
+              />
             </div>
 
-            <div class="row g-3 mb-4">
-
-                <div class="col-md-6">
-
-                    <input
-                        type="text"
-                        class="form-control"
-                        id="searchSubscription"
-                        placeholder="Search customer name..."
-                    >
-
-                </div>
-
-                <div class="col-md-6">
-
-                    <select class="form-select" id="statusFilter">
-
-                        <option value="All">All Status</option>
-                        <option value="pending">Pending</option>
-                        <option value="active">Active</option>
-                        <option value="paused">Paused</option>
-                        <option value="cancelled">Cancelled</option>
-                        <option value="completed">Completed</option>
-
-                    </select>
-
-                </div>
-
+            <div class="col-md-6">
+              <select class="form-select" id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="active">Active</option>
+                <option value="paused">Paused</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="completed">Completed</option>
+              </select>
             </div>
+          </div>
 
-            <div id="subscriptionList">
+          <div id="subscriptionList">
+            <p class="text-center py-4">Loading subscriptions...</p>
+          </div>
 
-                <p class="text-center py-4">
-                    Loading subscriptions...
-                </p>
-
-            </div>
-
-            <p id="message" class="mt-3"></p>
-
+          <p id="message" class="mt-3"></p>
         </div>
+      </main>
+    </div>
 
-    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-</div>
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // API Configuration
+        const API_URL =
+          "https://tiffin-service-huxv.onrender.com/api/subscriptions";
+        const token = sessionStorage.getItem("tiffinHubToken");
 
-<script src="../js/data.js"></script>
-<script src="../js/main.js"></script>
+        // Get Elements
+        const subscriptionList = document.getElementById("subscriptionList");
 
-<script>
+        const searchSubscription =
+          document.getElementById("searchSubscription");
 
-document.addEventListener("DOMContentLoaded", () => {
+        const statusFilter = document.getElementById("statusFilter");
 
-    // API Configuration
-    const API_URL = "http://localhost:5000/api/subscriptions";
+        const totalSubscriptions =
+          document.getElementById("totalSubscriptions");
 
-    const token = sessionStorage.getItem("tiffinHubToken");
+        const message = document.getElementById("message");
 
-    // Get Elements
-    const subscriptionList = document.getElementById("subscriptionList");
+        let subscriptions = [];
 
-    const searchSubscription = document.getElementById("searchSubscription");
-
-    const statusFilter = document.getElementById("statusFilter");
-
-    const totalSubscriptions = document.getElementById("totalSubscriptions");
-
-    const message = document.getElementById("message");
-
-    let subscriptions = [];
-
-    // API Request
-    async function apiRequest(url, options = {}) {
-
-        const response = await fetch(url, {
-
+        // API Request
+        async function apiRequest(url, options = {}) {
+          const response = await fetch(url, {
             ...options,
 
             headers: {
+              "Content-Type": "application/json",
 
-                "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
 
-                "Authorization": `Bearer ${token}`,
+              ...options.headers,
+            },
+          });
 
-                ...options.headers
+          const result = await response.json();
 
-            }
+          if (!response.ok || result.success === false) {
+            throw new Error(result.message || "Something went wrong!");
+          }
 
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || result.success === false) {
-
-            throw new Error(
-                result.message || "Something went wrong!"
-            );
-
+          return result;
         }
 
-        return result;
+        // Escape HTML
+        function escapeHTML(value) {
+          return String(value ?? "").replace(
+            /[&<>"']/g,
+            (char) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;",
+              })[char],
+          );
+        }
 
-    }
-
-    // Escape HTML
-    function escapeHTML(value) {
-
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-
-        })[char]);
-
-    }
-
-    // Format Status
-    function formatStatus(status) {
-
-        const statusNames = {
-
+        // Format Status
+        function formatStatus(status) {
+          const statusNames = {
             pending: "Pending",
             active: "Active",
             paused: "Paused",
             cancelled: "Cancelled",
-            completed: "Completed"
+            completed: "Completed",
+          };
 
-        };
+          return statusNames[status] || status || "Unknown";
+        }
 
-        return statusNames[status] || status || "Unknown";
-
-    }
-
-    // Format Date
-    function formatDate(date) {
-
-        if (!date) {
+        // Format Date
+        function formatDate(date) {
+          if (!date) {
             return "Not available";
-        }
+          }
 
-        const formattedDate = new Date(date);
+          const formattedDate = new Date(date);
 
-        if (Number.isNaN(formattedDate.getTime())) {
+          if (Number.isNaN(formattedDate.getTime())) {
             return escapeHTML(date);
+          }
+
+          return formattedDate.toLocaleDateString("en-IN");
         }
 
-        return formattedDate.toLocaleDateString("en-IN");
-
-    }
-
-    // Load Subscriptions
-    async function loadSubscriptions() {
-
-        try {
-
+        // Load Subscriptions
+        async function loadSubscriptions() {
+          try {
             subscriptionList.innerHTML = `
                 <p class="text-center py-4">
                     Loading subscriptions...
@@ -276,14 +258,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const result = await apiRequest(`${API_URL}/all`);
 
-            subscriptions = Array.isArray(result.data)
-                ? result.data
-                : [];
+            subscriptions = Array.isArray(result.data) ? result.data : [];
 
             displaySubscriptions();
-
-        } catch (error) {
-
+          } catch (error) {
             console.error("Load Subscriptions Error:", error);
 
             subscriptionList.innerHTML = `
@@ -293,50 +271,39 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
 
             totalSubscriptions.textContent = "0 Subscriptions";
-
+          }
         }
 
-    }
+        // Display Subscriptions
+        function displaySubscriptions() {
+          const searchValue = searchSubscription.value.toLowerCase().trim();
 
-    // Display Subscriptions
-    function displaySubscriptions() {
+          const selectedStatus = statusFilter.value;
 
-        const searchValue = searchSubscription.value.toLowerCase().trim();
-
-        const selectedStatus = statusFilter.value;
-
-        const filteredSubscriptions = subscriptions.filter(subscription => {
-
+          const filteredSubscriptions = subscriptions.filter((subscription) => {
             const name = String(
-                subscription.customer_name ||
+              subscription.customer_name ||
                 subscription.full_name ||
                 subscription.name ||
-                ""
+                "",
             ).toLowerCase();
 
-            const email = String(
-                subscription.email || ""
-            ).toLowerCase();
+            const email = String(subscription.email || "").toLowerCase();
 
             const status = subscription.status || "pending";
 
             const matchesSearch =
-                name.includes(searchValue) ||
-                email.includes(searchValue);
+              name.includes(searchValue) || email.includes(searchValue);
 
             const matchesStatus =
-                selectedStatus === "All" ||
-                status === selectedStatus;
+              selectedStatus === "All" || status === selectedStatus;
 
             return matchesSearch && matchesStatus;
+          });
 
-        });
+          totalSubscriptions.textContent = `${filteredSubscriptions.length} Subscriptions`;
 
-        totalSubscriptions.textContent =
-            `${filteredSubscriptions.length} Subscriptions`;
-
-        if (filteredSubscriptions.length === 0) {
-
+          if (filteredSubscriptions.length === 0) {
             subscriptionList.innerHTML = `
                 <p class="text-center py-4">
                     No subscription requests found.
@@ -344,36 +311,30 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
 
             return;
+          }
 
-        }
-
-        subscriptionList.innerHTML = filteredSubscriptions.map(subscription => {
-
-            const customerName =
+          subscriptionList.innerHTML = filteredSubscriptions
+            .map((subscription) => {
+              const customerName =
                 subscription.customer_name ||
                 subscription.full_name ||
                 subscription.name ||
                 "Unknown Customer";
 
-            const phone =
+              const phone =
                 subscription.phone ||
                 subscription.customer_phone ||
                 "Not available";
 
-            const plan =
-                subscription.plan_name ||
-                "Subscription";
+              const plan = subscription.plan_name || "Subscription";
 
-            const planType =
-                subscription.plan_type || "";
+              const planType = subscription.plan_type || "";
 
-            const mealType =
-                subscription.meal_type || "";
+              const mealType = subscription.meal_type || "";
 
-            const status =
-                subscription.status || "pending";
+              const status = subscription.status || "pending";
 
-            return `
+              return `
 
                 <div class="admin-list-row d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
 
@@ -429,7 +390,15 @@ document.addEventListener("DOMContentLoaded", () => {
                             style="width:150px;"
                         >
 
-                            ${["pending","active","paused","cancelled","completed"].map(option => `
+                            ${[
+                              "pending",
+                              "active",
+                              "paused",
+                              "cancelled",
+                              "completed",
+                            ]
+                              .map(
+                                (option) => `
 
                                 <option
                                     value="${option}"
@@ -438,7 +407,9 @@ document.addEventListener("DOMContentLoaded", () => {
                                     ${formatStatus(option)}
                                 </option>
 
-                            `).join("")}
+                            `,
+                              )
+                              .join("")}
 
                         </select>
 
@@ -447,53 +418,48 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
             `;
-
-        }).join("");
-
-    }
-
-    // Search
-    searchSubscription.addEventListener("input", displaySubscriptions);
-
-    // Filter
-    statusFilter.addEventListener("change", displaySubscriptions);
-
-    // Update Subscription Status
-    subscriptionList.addEventListener("change", async event => {
-
-        if (!event.target.classList.contains("status-select")) {
-            return;
+            })
+            .join("");
         }
 
-        const subscriptionId = Number(event.target.dataset.id);
+        // Search
+        searchSubscription.addEventListener("input", displaySubscriptions);
 
-        const newStatus = event.target.value;
+        // Filter
+        statusFilter.addEventListener("change", displaySubscriptions);
 
-        const subscription = subscriptions.find(
-            item => Number(item.id) === subscriptionId
-        );
-
-        if (!subscription) {
+        // Update Subscription Status
+        subscriptionList.addEventListener("change", async (event) => {
+          if (!event.target.classList.contains("status-select")) {
             return;
-        }
+          }
 
-        const previousStatus = subscription.status || "pending";
+          const subscriptionId = Number(event.target.dataset.id);
 
-        try {
+          const newStatus = event.target.value;
 
+          const subscription = subscriptions.find(
+            (item) => Number(item.id) === subscriptionId,
+          );
+
+          if (!subscription) {
+            return;
+          }
+
+          const previousStatus = subscription.status || "pending";
+
+          try {
             event.target.disabled = true;
 
             const result = await apiRequest(
-                `${API_URL}/${subscriptionId}/status`,
-                {
+              `${API_URL}/${subscriptionId}/status`,
+              {
+                method: "PUT",
 
-                    method: "PUT",
-
-                    body: JSON.stringify({
-                        status: newStatus
-                    })
-
-                }
+                body: JSON.stringify({
+                  status: newStatus,
+                }),
+              },
             );
 
             message.innerHTML = `
@@ -503,52 +469,45 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
 
             await loadSubscriptions();
-
-        } catch (error) {
-
+          } catch (error) {
             alert(error.message);
 
             subscription.status = previousStatus;
 
             displaySubscriptions();
+          }
+        });
 
+        // Refresh
+        document
+          .getElementById("refreshBtn")
+          .addEventListener("click", loadSubscriptions);
+
+        // Logout
+        document
+          .getElementById("logoutBtn")
+          .addEventListener("click", (event) => {
+            event.preventDefault();
+
+            sessionStorage.removeItem("tiffinHubAdmin");
+            sessionStorage.removeItem("tiffinHubToken");
+            sessionStorage.removeItem("tiffinHubUser");
+
+            window.location.href = "login.html";
+          });
+
+        // Check Token
+        if (!token) {
+          alert("Please login again!");
+
+          window.location.href = "login.html";
+
+          return;
         }
 
-    });
-
-    // Refresh
-    document.getElementById("refreshBtn").addEventListener("click", loadSubscriptions);
-
-    // Logout
-    document.getElementById("logoutBtn").addEventListener("click", event => {
-
-        event.preventDefault();
-
-        sessionStorage.removeItem("tiffinHubAdmin");
-        sessionStorage.removeItem("tiffinHubToken");
-        sessionStorage.removeItem("tiffinHubUser");
-
-        window.location.href = "login.html";
-
-    });
-
-    // Check Token
-    if (!token) {
-
-        alert("Please login again!");
-
-        window.location.href = "login.html";
-
-        return;
-
-    }
-
-    // Initial Load
-    loadSubscriptions();
-
-});
-
-</script>
-
-</body>
+        // Initial Load
+        loadSubscriptions();
+      });
+    </script>
+  </body>
 </html>
